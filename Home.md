@@ -4,7 +4,9 @@ Here you can find useful links and updated documentation about this tool. For li
 
 ## DATANGLE
 
-The [DATANGLE](https://github.com/BiosecSFA/DATANGLE) (DATA for GENTANGLE) repository contains example data for GENTANGLE. The data can be used in examples to quickly run the different entry points on the GENTANGLE Singularity container.
+The [DATANGLE](https://github.com/BiosecSFA/DATANGLE) (DATA for GENTANGLE) repository contains example data for GENTANGLE. The data can be used in examples to quickly run the different entry points on the GENTANGLE Singularity container, as shown below in this page. It is important to bind the local directory containing the data with a specific directory within the container (see details below). 
+
+If you want to run the examples or your own entanglements based in the examples (recommended), you will need to download [Uniprot's UniRef100 or UniRef90 databases](https://www.uniprot.org/help/uniref) and place it/them at the `datangle\dbs` directory. They are huge databases so you will need some free space for that.
 
 ## Singularity container
 
@@ -48,3 +50,87 @@ INFO:    Verified signature(s) from image 'gentangle.sif'
 ``` 
 
 If the verification fails, check your network and try again. If it keeps failing and your network is OK, try to download again the container. If the verification keeps failing or fails because mismatching signature, please don't continue and contact the authors.
+
+### Working with the different apps
+
+#### Overview
+
+The different apps are different points of entry into the container that follow the SCIF standard. You can list the apps with the following command:
+```
+singularity inspect --list-apps gentangle.sif
+```
+
+And you may get a list of apps similar to the next one, depending on your version of the container:
+```
+cameox
+ccmpred
+hhsuite
+hmmer
+hmmtrain
+julia
+mrftrain
+outparser
+ppmsa
+python
+summarize
+```
+
+You can retrieve help of each one of the apps, for instance, for details about the `outparse` app that parses the output of CAMEOX you can execute the next line:
+```
+singularity run-help --app outparser gentangle.sif
+```
+
+And you should get something like the next output:
+```
+    Gentangle outparser step (downstream CAMEOX)
+    Arguments: <runid> [<mark_gene>] [<deg_gene>] [<frame>] [<fasta>] [<CAMEOX_output_path>]
+        with defaults:
+            <mark_gene> = aroB_pf5_uref100
+            <deg_gene> = infA_pf5_uref100
+            <frame> = p1
+            <fasta> = all
+            <CAMEOX_output_path> = $SCIF_APPDATA_cameox/output
+```
+
+#### Binding the data directory
+
+It is essential to connect the local directory with input data (and outputs later), such as DATANGLE, to a specific directory inside the container. The bind is done with the next arguments in the singularity command line: `--mount type=bind,source=/path/datangle,dst=/scif/data/cameox`
+
+
+#### Examples
+
+1. Generation of the initial alignment with jackhmmer (HMMER) for the infA protein of the _Pseudomonas_ PF5 host based on UniProt's UniRef100 database:
+```
+singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/data/gentangle gentangle.sif infA_pf5_uref100
+```
+
+2. Postprocessing and curating the MSA based on EVcouplings for the same protein:
+```
+singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/gentangle gentangle.sif infA_pf5_uref100 /scif/data/gentangle/msas/infA_pf5_uref100
+```
+
+3. Train of HMM model with the results of the previous example:
+```
+singularity run --app hmmtrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
+```
+
+4. Train of MRF model with the results of the alignment postprocessing step:
+```
+singularity run --cleanenv --env THREADS=256 --app mrftrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
+```
+
+5. Pre-CAMEOX summarization step to retrieve the required energies and pseudolikelihoods of the sequences in the alignment:
+```
+singularity run --cleanenv --app summarize --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
+```
+
+6. CAMEOX run with all the prerequisites ready using the example parameter file `aroB_infA_pf5_uref100_debug.txt` from DATANGLE and 256 threads on a shared-memory node:
+```
+singularity run --cleanenv --env THREADS=256 --app cameox --mount type=bind,source=/path/cameos/datangle,dst=/scif/data/cameox gentangle.sif /scif/data/cameox/paramfiles/aroB_infA_pf5_uref100_debug.txt -n rand -l rand -g -g
+```
+
+7. Post-CAMEOX outparser step to retrieve detailed results for the `3Tgcn6kD` (use your barcode instead) run of CAMEOX:
+```
+singularity run --cleanenv --app outparser --mount type=bind,source=/path/cameos/datangle,dst=/scif/data/cameox gentangle.sif 3Tgcn6kD
+```
+
