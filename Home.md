@@ -17,6 +17,14 @@ The Singularity container encapsulates all the required dependencies but, of cou
 
 You can download the image (15GB) from [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif).
 
+#### Singularity image inspection (optional)
+
+You may inspect the metadata of the container with the next command:
+```
+singularity inspect gentangle.sif
+```
+Container version should be 0.1.1 or higher and build date September 2023 or later.
+
 #### Singularity image verification (optional)
 
 You may verify the PGP signature of the container with the next command:
