@@ -4,20 +4,20 @@ Here you can find useful links and updated documentation about this tool. For li
 
 ## DATANGLE
 
-The [DATANGLE](https://github.com/BiosecSFA/DATANGLE) (DATA for GENTANGLE) repository contains example data for GENTANGLE. The data can be used in examples to quickly run the different entry points on the GENTANGLE Singularity container, as shown below in this page. It is important to bind the local directory containing the data with a specific directory within the container (see details below). 
+The [DATANGLE](https://github.com/BiosecSFA/DATANGLE) (DATA for GENTANGLE) repository contains example data for GENTANGLE. The data can be used in examples to quickly run the different entry points on the GENTANGLE Singularity container, as shown below in this page. It is important to bind the local directory containing the data with a specific directory within the container (see details below). In the examples below in this wiki page, we will assume that you have installed DATANGLE in `/path/datangle` where `/path` is whatever path you may have chosen.
 
-If you want to run the examples or your own entanglements based in the examples (recommended), you will need to download [Uniprot's UniRef100 or UniRef90 databases](https://www.uniprot.org/help/uniref) and place it/them at the `datangle\dbs` directory. They are huge databases so you will need some free space for that.
+If you want to run the examples or your own entanglements based in the examples (recommended), you will need to download [Uniprot's UniRef100 or UniRef90 databases](https://www.uniprot.org/help/uniref) and place it/them at the `/path/datangle/dbs` directory. They are huge databases so you will need some free space for them.
 
 ## Singularity container
 
 ### Requirements
 
 #### Singularity software
-The Singularity container encapsulates all the required dependencies but, of course, you still need [Singularity](https://sylabs.io/singularity/) software to be able to run it. It is usually installed on HPC systems, but an administrator may install it from [source](https://docs.sylabs.io/guides/3.11/admin-guide/admin_quickstart.html#installation-from-source) or from [RPM/DEB packages](https://docs.sylabs.io/guides/3.11/admin-guide/admin_quickstart.html#installation-from-rpm-deb-packages). Additional methods are detailed in the [installation section of the Admin Guide](https://docs.sylabs.io/guides/3.11/admin-guide/installation.html) and quick installation in the [quick installation steps of the User Guide](https://docs.sylabs.io/guides/3.11/user-guide/quick_start.html#quick-installation-steps). 
+The Singularity container encapsulates all the many required dependencies. Of course, you still need [Singularity](https://sylabs.io/singularity/) software to be able to run the container in your machine. Singularity is usually installed on HPC systems, but an administrator may install it from [source](https://docs.sylabs.io/guides/3.11/admin-guide/admin_quickstart.html#installation-from-source) or from [RPM/DEB packages](https://docs.sylabs.io/guides/3.11/admin-guide/admin_quickstart.html#installation-from-rpm-deb-packages). Additional methods are detailed in the [installation section of the Admin Guide](https://docs.sylabs.io/guides/3.11/admin-guide/installation.html) and quick installation in the [quick installation steps of the User Guide](https://docs.sylabs.io/guides/3.11/user-guide/quick_start.html#quick-installation-steps). 
 
 #### Singularity image download
 
-You can download the image (15GB) from [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif).
+You can download the image (~15GB) from [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif) using your preferred software supporting anonymous ftp download.
 
 #### Singularity image inspection (optional)
 
@@ -75,7 +75,7 @@ python
 summarize
 ```
 
-You can retrieve help of each one of the apps, for instance, for details about the `outparse` app that parses the output of CAMEOX you can execute the next line:
+You can retrieve usage and help information of each one of the apps. For instance, for details about the `outparse` app that parses the output of CAMEOX you can execute the next line:
 ```
 singularity run-help --app outparser gentangle.sif
 ```
@@ -126,11 +126,11 @@ singularity run --cleanenv --app summarize --mount type=bind,source=/path/datang
 
 6. CAMEOX run with all the prerequisites ready using the example parameter file `aroB_infA_pf5_uref100_debug.txt` from DATANGLE and 256 threads on a shared-memory node:
 ```
-singularity run --cleanenv --env THREADS=256 --app cameox --mount type=bind,source=/path/cameos/datangle,dst=/scif/data/cameox gentangle.sif /scif/data/cameox/paramfiles/aroB_infA_pf5_uref100_debug.txt -n rand -l rand -g -g
+singularity run --cleanenv --env THREADS=256 --app cameox --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif /scif/data/cameox/paramfiles/aroB_infA_pf5_uref100_debug.txt -n rand -l rand -g -g
 ```
 
-7. Post-CAMEOX outparser step to retrieve detailed results for the `3Tgcn6kD` (use your barcode instead) run of CAMEOX:
+7. Post-CAMEOX outparser step to retrieve detailed results for the `3Tgcn6kD` (please use your desired barcode instead) run of CAMEOX:
 ```
-singularity run --cleanenv --app outparser --mount type=bind,source=/path/cameos/datangle,dst=/scif/data/cameox gentangle.sif 3Tgcn6kD
+singularity run --cleanenv --app outparser --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif 3Tgcn6kD
 ```
 
