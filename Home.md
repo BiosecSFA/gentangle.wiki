@@ -117,9 +117,16 @@ It is essential to connect the local directory with input data (and outputs late
 singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
 ```
 
-2. Postprocessing and curating the MSA based on EVcouplings for the same protein:
+2. Postprocessing and curating the MSA based on EVcouplings for the same protein. We show here two examples of this step:
+
+ * No sequence identity filtering in order to have a larger quantity of natural sequences: 
 ```
-singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/gentangle gentangle.sif infA_pf5_uref100 /scif/data/gentangle/msas/infA_pf5_uref100
+singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100 /scif/data/gentangle/msas/infA_pf5_uref100
+```
+ * Filter sequences in the alignment with 95% or more sequence identity to others to reduce possible redundancy:
+```
+singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif --seqid_filter 95 infA_pf5_uref100 /scif/data/gentangle/msas/infA_pf5_uref100
+
 ```
 
 3. Train of HMM model with the results of the previous example:
