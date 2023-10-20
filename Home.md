@@ -11,13 +11,13 @@ If you want to run the examples or your own entanglements based in the examples 
 While waiting for UniRef downloads to complete, for a quick start, you can use a pre-built MSA and trained HMM/MRF models:
 git clone https://github.com/BiosecSFA/datangle.git
 
-check the size of the files:
-/path/detangle/jlds/aroB_pf5_uref100.jld – 451 MB
-/path/detangle/jlds/infA_pf5_uref100.jld – 17.5MB
-
+check the size of the files:<br>
+/path/detangle/jlds/aroB_pf5_uref100.jld – 451 MB<br>
+/path/detangle/jlds/infA_pf5_uref100.jld – 17.5MB<br>
+<br>
 in /path/detangle you may need to run a separate command to download the larger data files, depending on the version of git you have:
-git lfs install 
-git lfs pull
+git lfs install<br>
+git lfs pull<br>
 
 To run the example below without starting from the sequences in UniRef, start at Step 5 below.
 
