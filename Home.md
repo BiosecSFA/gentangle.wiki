@@ -8,6 +8,19 @@ The [DATANGLE](https://github.com/BiosecSFA/DATANGLE) (DATA for GENTANGLE) repos
 
 If you want to run the examples or your own entanglements based in the examples (recommended), you will need to download [Uniprot's UniRef100 or UniRef90 databases](https://www.uniprot.org/help/uniref) and place it/them at the `/path/datangle/dbs` directory. They are huge databases so you will need some free space for them.
 
+While waiting for UniRef downloads to complete, for a quick start, you can use a pre-built MSA and trained HMM/MRF models:
+git clone https://github.com/BiosecSFA/datangle.git
+
+check the size of the files:
+/path/detangle/jlds/aroB_pf5_uref100.jld – 451 MB
+/path/detangle/jlds/infA_pf5_uref100.jld – 17.5MB
+
+in /path/detangle you may need to run a separate command to download the larger data files, depending on the version of git you have:
+git lfs install 
+git lfs pull
+
+To run the example below without starting from the sequences in UniRef, start at Step 5 below.
+
 ## Singularity container
 
 ### Requirements
@@ -119,7 +132,7 @@ singularity run --app hmmtrain --mount type=bind,source=/path/datangle,dst=/scif
 singularity run --cleanenv --env THREADS=256 --app mrftrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
 ```
 
-5. Pre-CAMEOX summarization step to retrieve the required energies and pseudolikelihoods of the sequences in the alignment:
+5. Pre-CAMEOX summarization step to retrieve the required energies and pseudolikelihoods of the sequences in the alignment, warning this step can take on the order of 35 minutes to run:
 ```
 singularity run --cleanenv --app summarize --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
 ```
@@ -129,8 +142,13 @@ singularity run --cleanenv --app summarize --mount type=bind,source=/path/datang
 singularity run --cleanenv --env THREADS=256 --app cameox --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif /scif/data/cameox/paramfiles/aroB_infA_pf5_uref100_debug.txt -n rand -l rand -g -g
 ```
 
-7. Post-CAMEOX outparser step to retrieve detailed results for the `3Tgcn6kD` (please use your desired barcode instead) run of CAMEOX:
+7. Post-CAMEOX outparser step to retrieve detailed results for the `3Tgcn6kD` (please use your desired barcode instead) run of CAMEOX, warning this step can take on the order of 15 minutes to run with default settings:
 ```
 singularity run --cleanenv --app outparser --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif 3Tgcn6kD
 ```
+Final results will be placed in /path/datangle/output/aroB_pf5_uref100_infA_pf5_uref100_p1
+Key ouput files are summary_<barcode>.csv and variants_<barcode>.fasta, which contain the model scores for each entanglement design in a csv file and a fasta file with the raw sequences.
+In addition, there are equivalent files for the sequences produce from the first stage of entanglement using just the HMM models and not the MRFs.  This allows for the use of your own custom models for refining sequence proposals. The files are: sum_hmm_<barcode>.csv and vars_hmm_<barcode>.fasta
+
+
 
