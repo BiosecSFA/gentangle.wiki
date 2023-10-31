@@ -157,5 +157,11 @@ Final results will be placed in /path/datangle/output/aroB_pf5_uref100_infA_pf5_
 Key ouput files are summary_<barcode>.csv and variants_<barcode>.fasta, which contain the model scores for each entanglement design in a csv file and a fasta file with the raw sequences.
 In addition, there are equivalent files for the sequences produce from the first stage of entanglement using just the HMM models and not the MRFs.  This allows for the use of your own custom models for refining sequence proposals. The files are: sum_hmm_<barcode>.csv and vars_hmm_<barcode>.fasta
 
+8. An interactive visualization of the proposed sequences can be generated using the example Jupyter notebook.  
+```
+singularity run --app analysis --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 infA_pf5_uref100
+```
+
+
 
 
