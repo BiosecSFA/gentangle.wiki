@@ -112,7 +112,7 @@ It is essential to connect the local directory with input data (and outputs late
 
 #### Examples
 
-##### Per individual gene 
+##### Per individual gene to be entangled
 
 1. Generation of the initial alignment with jackhmmer (HMMER) for the infA protein of the _Pseudomonas_ PF5 host based on UniProt's UniRef100 database:
 ```
@@ -146,9 +146,9 @@ singularity run --cleanenv --env THREADS=256 --app mrftrain --mount type=bind,so
 singularity run --cleanenv --app summarize --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
 ```
 
-##### Per entanglement (involving two genes)
+##### Per entanglement (involving the couple of genes to be entangled)
 
-NOTE: The next step assume you have run the previous steps for the two genes to be entangled, which are `infA_pf5_uref100` and `aroB_pf5_uref100` in this example of steps following [DATANGLE](https://github.com/BiosecSFA/DATANGLE).
+NOTE: The next step assumes that you have run the previous steps for the two genes to be entangled, which are `infA_pf5_uref100` and `aroB_pf5_uref100` in this example that follows [DATANGLE](https://github.com/BiosecSFA/DATANGLE) data.
 
 6. CAMEOX run with all the prerequisites ready using the example parameter file `aroB_infA_pf5_uref100_debug.txt` from DATANGLE and 256 threads on a shared-memory node:
 ```
