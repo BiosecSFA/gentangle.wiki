@@ -96,7 +96,7 @@ singularity run-help --app outparser gentangle.sif
 And you should get something like the next output:
 ```
     Gentangle outparser step (downstream CAMEOX)
-    Arguments: <runid> [<mark_gene>] [<deg_gene>] [<frame>] [<fasta>] [<CAMEOX_output_path>]
+    Arguments: <runid> [<mark_gene> [<deg_gene> [<frame> [<fasta> [<CAMEOX_output_path>]]]]]
         with defaults:
             <mark_gene> = aroB_pf5_uref100
             <deg_gene> = infA_pf5_uref100
