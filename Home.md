@@ -114,7 +114,7 @@ It is essential to connect the local directory with input data (and outputs late
 
 1. Generation of the initial alignment with jackhmmer (HMMER) for the infA protein of the _Pseudomonas_ PF5 host based on UniProt's UniRef100 database:
 ```
-singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
+singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100 /scif/data/cameox/dbs/uniref100.fasta
 ```
 
 2. Postprocessing and curating the MSA based on EVcouplings for the same protein. We show here two examples of this step:
