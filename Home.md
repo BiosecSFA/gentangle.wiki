@@ -125,7 +125,7 @@ singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/da
 ```
  * Filter sequences in the alignment with 95% or more sequence identity to others to reduce possible redundancy:
 ```
-singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif --seqid_filter 95 infA_pf5_uref100 /scif/data/gentangle/msas/infA_pf5_uref100
+singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif --seqid_filter 95 infA_pf5_uref100 /scif/data/cameox/msas/infA_pf5_uref100
 
 ```
 
