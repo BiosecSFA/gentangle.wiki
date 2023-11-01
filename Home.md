@@ -117,7 +117,6 @@ It is essential to connect the local directory with input data (and outputs late
 1. Generation of the initial alignment with jackhmmer (HMMER) for the infA and aroB protein of the _Pseudomonas_ PF5 host based on UniProt's UniRef100 database:
 ```
 singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100 /scif/data/cameox/dbs/uniref100.fasta
-
 singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 /scif/data/cameox/dbs/uniref100.fasta
 ```
 
@@ -132,7 +131,6 @@ singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/da
 ```
 singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif --seqid_filter 95 infA_pf5_uref100 /scif/data/cameox/msas/infA_pf5_uref100
 singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif --seqid_filter 95 aroB_pf5_uref100 /scif/data/cameox/msas/aroB_pf5_uref100
-
 ```
 
 3. Train of HMM model with the results of the previous example:
