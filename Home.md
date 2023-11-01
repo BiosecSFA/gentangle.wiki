@@ -114,9 +114,11 @@ It is essential to connect the local directory with input data (and outputs late
 
 ##### Per individual gene to be entangled
 
-1. Generation of the initial alignment with jackhmmer (HMMER) for the infA protein of the _Pseudomonas_ PF5 host based on UniProt's UniRef100 database:
+1. Generation of the initial alignment with jackhmmer (HMMER) for the infA and aroB protein of the _Pseudomonas_ PF5 host based on UniProt's UniRef100 database:
 ```
 singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100 /scif/data/cameox/dbs/uniref100.fasta
+
+singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 /scif/data/cameox/dbs/uniref100.fasta
 ```
 
 2. Postprocessing and curating the MSA based on EVcouplings for the same protein. We show here two examples of this step:
@@ -124,26 +126,31 @@ singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/da
  * No sequence identity filtering in order to have a larger quantity of natural sequences: 
 ```
 singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100 /scif/data/gentangle/msas/infA_pf5_uref100
+singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 /scif/data/gentangle/msas/aroB_pf5_uref100
 ```
  * Filter sequences in the alignment with 95% or more sequence identity to others to reduce possible redundancy:
 ```
 singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif --seqid_filter 95 infA_pf5_uref100 /scif/data/cameox/msas/infA_pf5_uref100
+singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif --seqid_filter 95 aroB_pf5_uref100 /scif/data/cameox/msas/aroB_pf5_uref100
 
 ```
 
 3. Train of HMM model with the results of the previous example:
 ```
 singularity run --app hmmtrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
+singularity run --app hmmtrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100
 ```
 
 4. Train of MRF model with the results of the alignment postprocessing step:
 ```
 singularity run --cleanenv --env THREADS=256 --app mrftrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
+singularity run --cleanenv --env THREADS=256 --app mrftrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100
 ```
 
 5. Pre-CAMEOX summarization step to retrieve the required energies and pseudolikelihoods of the sequences in the alignment, warning this step can take on the order of 35 minutes to run:
 ```
 singularity run --cleanenv --app summarize --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
+singularity run --cleanenv --app summarize --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100
 ```
 
 ##### Per entanglement (involving the couple of genes to be entangled)
