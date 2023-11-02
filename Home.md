@@ -124,8 +124,8 @@ singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/da
 
  * No sequence identity filtering in order to have a larger quantity of natural sequences: 
 ```
-singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100 /scif/data/gentangle/msas/infA_pf5_uref100
-singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 /scif/data/gentangle/msas/aroB_pf5_uref100
+singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100 /scif/data/cameox/msas/infA_pf5_uref100
+singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 /scif/data/cameox/msas/aroB_pf5_uref100
 ```
  * Filter sequences in the alignment with 95% or more sequence identity to others to reduce possible redundancy:
 ```
