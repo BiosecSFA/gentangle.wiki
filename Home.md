@@ -145,7 +145,7 @@ singularity run --cleanenv --env THREADS=256 --app mrftrain --mount type=bind,so
 singularity run --cleanenv --env THREADS=256 --app mrftrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100
 ```
 
-5. Pre-CAMEOX summarization step to retrieve the required energies and pseudolikelihoods of the sequences in the alignment, warning this step can take on the order of 35 minutes to run:
+5. Pre-CAMEOX summarization step to retrieve the required energies and pseudolikelihoods of the sequences in the alignment, warning this step can take on the order of 35 minutes to run (for each gene):
 ```
 singularity run --cleanenv --app summarize --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
 singularity run --cleanenv --app summarize --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100
