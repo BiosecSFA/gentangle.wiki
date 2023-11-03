@@ -164,14 +164,25 @@ singularity run --cleanenv --env THREADS=256 --app cameox --mount type=bind,sour
 ```
 singularity run --cleanenv --app outparser --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif 3Tgcn6kD
 ```
-Final results will be placed in /path/datangle/output/aroB_pf5_uref100_infA_pf5_uref100_p1
-Key ouput files are summary_<barcode>.csv and variants_<barcode>.fasta, which contain the model scores for each entanglement design in a csv file and a fasta file with the raw sequences.
-In addition, there are equivalent files for the sequences produce from the first stage of entanglement using just the HMM models and not the MRFs.  This allows for the use of your own custom models for refining sequence proposals. The files are: sum_hmm_<barcode>.csv and vars_hmm_<barcode>.fasta
+Results of this step will be placed in `/path/datangle/output/aroB_pf5_uref100_infA_pf5_uref100_p1`.
+Key ouput files are `summary_<barcode>.csv` and `variants_<barcode>.fasta`, which contain the model scores for each entanglement design in a csv file and a fasta file with the raw sequences and informative headers.
 
-8. An interactive visualization of the proposed sequences can be generated using the example Jupyter notebook.  
+In addition, there are equivalent files for the sequences produced from the first stage of entanglement using just the HMM models, previous to any MRF-based optimization. This allows for the use of your own custom models for refining sequence proposals or study the net trajectory of the variants in the solution space due to the optimization. These additional files are: `sum_hmm_<barcode>.csv` and `vars_hmm_<barcode>.fasta`.
+
+**NOTE**: You can skip this 7th step if you are interested in the final analysis of all the CAMEOX runs for an entanglement (next/final 8th step), as the analysis code will automatically call this 7th step (outparser) iteratively as needed for all the barcodes corresponding to the CAMEOX runs for the specified entanglement.
+
+8. A comprehensive analysis of the CAMEOX run(s) for a given entanglement, including interactive visualization of the proposed and selected sequences, can be automatically generated using the example Jupyter notebook:  
 ```
 singularity run --app analysis --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 infA_pf5_uref100
 ```
+
+Final results of this step will be placed in `/path/datangle/output/aroB_pf5_uref100_infA_pf5_uref100_p1`:
+* Interactive plots in `iplot_*.html` HTML files viewable with any JavaScript-enabled browser.
+* Selected variants per criterion (see paper for details):
+  * Text tables in `*.csv` files with data and metadata,
+  * Pandas dataframes serialized and compressed in Binary tables compressed in `*.pkl.bz2` files.
+
+
 
 
 
