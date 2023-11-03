@@ -110,17 +110,23 @@ And you should get something like the next output:
 It is essential to connect the local directory with input data (and outputs later), such as DATANGLE, to a specific directory inside the container. The bind is done with the next arguments in the singularity command line: `--mount type=bind,source=/path/datangle,dst=/scif/data/cameox`
 
 
-#### Examples
+#### End-to-end example for an entanglement
+
+The eight example steps detailed below correspond to eight different container apps (entry points to the container using the Scientific Filesystem standard) with names highlighted in bold. These steps match the enumerated in the paper's Figure 1. 
+
+A preparatory step ("step 0") is needed to provide some required files:
+* A fasta version of the UniProt (or format-compatible) DB for the search of homologs using HMM models in order to build the MSAs, to be placed on `/path/datangle/dbs`; for instance, the path to the UniRef100 DB fasta file would be `/path/datangle/dbs/uniref100.fasta`. We don't provided these DBs as they are large files that are updated often —we recommend to use a current version.
+* Files required by CAMEOX (this is already provided with DATANGLE): parameters for the runs and the sequences of the proteins in amino acids and nucleotides (see [CAMEOX repo README](https://github.com/BiosecSFA/CAMEOX) for details.
 
 ##### Per individual gene to be entangled
 
-1. Generation of the initial alignment with jackhmmer (HMMER) for the infA and aroB protein of the _Pseudomonas_ PF5 host based on UniProt's UniRef100 database:
+1. **hhmer**: Generation of the initial alignment with jackhmmer (HMMER) for the infA and aroB protein of the _Pseudomonas_ PF5 host based on UniProt's UniRef100 database:
 ```
 singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100 /scif/data/cameox/dbs/uniref100.fasta
 singularity run --app hmmer --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 /scif/data/cameox/dbs/uniref100.fasta
 ```
 
-2. Postprocessing and curating the MSA based on EVcouplings for the same protein. We show here two examples of this step:
+2. **ppmsa**: Postprocessing and curating the MSA based on EVcouplings for the same protein. We show here two examples of this step:
 
  * No sequence identity filtering in order to have a larger quantity of natural sequences: 
 ```
@@ -133,19 +139,19 @@ singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/da
 singularity run --app ppmsa --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif --seqid_filter 95 aroB_pf5_uref100 /scif/data/cameox/msas/aroB_pf5_uref100
 ```
 
-3. Train of HMM model with the results of the previous example:
+3. **hmmtrain**: Train of HMM model with the results of the previous example:
 ```
 singularity run --app hmmtrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
 singularity run --app hmmtrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100
 ```
 
-4. Train of MRF model with the results of the alignment postprocessing step:
+4. **mrftrain**: Train of MRF model with the results of the alignment postprocessing step:
 ```
 singularity run --cleanenv --env THREADS=256 --app mrftrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
 singularity run --cleanenv --env THREADS=256 --app mrftrain --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100
 ```
 
-5. Pre-CAMEOX summarization step to retrieve the required energies and pseudolikelihoods of the sequences in the alignment, warning this step can take on the order of 35 minutes to run (for each gene):
+5. **summarize**: Pre-CAMEOX summarization step to retrieve the required energies and pseudolikelihoods of the sequences in the alignment, warning this step can take on the order of 35 minutes to run (for each gene):
 ```
 singularity run --cleanenv --app summarize --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif infA_pf5_uref100
 singularity run --cleanenv --app summarize --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100
@@ -155,12 +161,12 @@ singularity run --cleanenv --app summarize --mount type=bind,source=/path/datang
 
 NOTE: The next step assumes that you have run the previous steps for the two genes to be entangled, which are `infA_pf5_uref100` and `aroB_pf5_uref100` in this example that follows [DATANGLE](https://github.com/BiosecSFA/DATANGLE) data.
 
-6. CAMEOX run with all the prerequisites ready using the example parameter file `aroB_infA_pf5_uref100_debug.txt` from DATANGLE and 256 threads on a shared-memory node:
+6. **cameox**: CAMEOX run with all the prerequisites ready using the example parameter file `aroB_infA_pf5_uref100_debug.txt` from DATANGLE and 256 threads on a shared-memory node:
 ```
 singularity run --cleanenv --env THREADS=256 --app cameox --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif /scif/data/cameox/paramfiles/aroB_infA_pf5_uref100_debug.txt -n rand -l rand -g -g
 ```
 
-7. Post-CAMEOX outparser step to retrieve detailed results for the `3Tgcn6kD` (please use your desired barcode instead) run of CAMEOX, warning this step can take on the order of 15 minutes to run with default settings:
+7. **outparser**: Post-CAMEOX step to retrieve detailed results for the `3Tgcn6kD` (please use your desired barcode instead) run of CAMEOX, warning this step can take on the order of 15 minutes to run with default settings:
 ```
 singularity run --cleanenv --app outparser --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif 3Tgcn6kD
 ```
@@ -169,9 +175,9 @@ Key ouput files are `summary_<barcode>.csv` and `variants_<barcode>.fasta`, whic
 
 In addition, there are equivalent files for the sequences produced from the first stage of entanglement using just the HMM models, previous to any MRF-based optimization. This allows for the use of your own custom models for refining sequence proposals or study the net trajectory of the variants in the solution space due to the optimization. These additional files are: `sum_hmm_<barcode>.csv` and `vars_hmm_<barcode>.fasta`.
 
-**NOTE**: You can skip this 7th step if you are interested in the final analysis of all the CAMEOX runs for an entanglement (next/final 8th step), as the analysis code will automatically call this 7th step (outparser) iteratively as needed for all the barcodes corresponding to the CAMEOX runs for the specified entanglement.
+__NOTE__: You can skip this 7th step if you are interested in the final analysis of all the CAMEOX runs for an entanglement (next/final 8th step), as the analysis code will automatically call this 7th step (outparser) iteratively as needed for all the barcodes corresponding to the CAMEOX runs for the specified entanglement.
 
-8. A comprehensive analysis of the CAMEOX run(s) for a given entanglement, including interactive visualization of the proposed and selected sequences, can be automatically generated using the example Jupyter notebook:  
+8. **analysis**: A comprehensive analysis of the CAMEOX run(s) for a given entanglement, including interactive visualization of the proposed and selected sequences, can be automatically generated using the example Jupyter notebook:  
 ```
 singularity run --app analysis --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 infA_pf5_uref100
 ```
