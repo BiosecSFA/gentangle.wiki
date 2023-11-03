@@ -2,24 +2,36 @@ Welcome to the GENTANGLE wiki!
 
 Here you can find useful links and updated documentation about this tool. For licensing information please see the repository.
 
-## DATANGLE
+## DATANGLE 
 
-The [DATANGLE](https://github.com/BiosecSFA/DATANGLE) (DATA for GENTANGLE) repository contains example data for GENTANGLE. The data can be used in examples to quickly run the different entry points on the GENTANGLE Singularity container, as shown below in this page. It is important to bind the local directory containing the data with a specific directory within the container (see details below). In the examples below in this wiki page, we will assume that you have installed DATANGLE in `/path/datangle` where `/path` is whatever path you may have chosen.
+### Overview
+
+The [DATANGLE](https://github.com/BiosecSFA/DATANGLE) (DATA for genTANGLE) repository contains example data for [GENTANGLE](https://github.com/BiosecSFA/gentangle) protein entanglement pipeline. The data can be used in examples to quickly run the different entry points on GENTANGLE's Singularity container, as shown below in this page. It is important to bind the local directory containing the data with a specific directory within the container (see details below). In the examples below in this wiki page, we will assume that you have installed DATANGLE in `/path/datangle` where `/path` is whatever path you may have chosen.
+
+### Required data for running GENTANGLE
+
+#### Getting the protein databases
 
 If you want to run the examples or your own entanglements based in the examples (recommended), you will need to download [Uniprot's UniRef100 or UniRef90 databases](https://www.uniprot.org/help/uniref) and place it/them at the `/path/datangle/dbs` directory. They are huge databases so you will need some free space for them.
 
-While waiting for UniRef downloads to complete, for a quick start, you can use a pre-built MSA and trained HMM/MRF models:
-git clone https://github.com/BiosecSFA/datangle.git
+#### Getting DATANGLE example files
 
-check the size of the files:<br>
-/path/detangle/jlds/aroB_pf5_uref100.jld – 451 MB<br>
-/path/detangle/jlds/infA_pf5_uref100.jld – 17.5MB<br>
-<br>
-in /path/detangle you may need to run a separate command to download the larger data files, depending on the version of git you have:
-git lfs install<br>
-git lfs pull<br>
+While waiting for UniRef downloads to complete, for a quick start, you can use pre-built MSA and trained HMM/MRF models suited for CAMEOX, all available in the DATANGLE repository. You can download it using git:
+```git clone https://github.com/BiosecSFA/datangle.git```
 
-To run the example below without starting from the sequences in UniRef, start at Step 5 below.
+After cloning the repository, please check the size of the next large data files:
+
+`/path/datangle/jlds/aroB_pf5_uref100.jld` ~ 451 MB
+
+`/path/datangle/jlds/infA_pf5_uref100.jld` ~ 17.5 MB
+
+If these size are small instead, depending on the version of git and the git-lfs extension that you have in your system, you may need to run additional commands to download these large data files:
+```
+git lfs install
+git lfs pull
+```
+
+__NOTE__: Once you have properly downloaded DATANGLE, you can run the example below without the UniRef databases by skipping Step 1. If you wish to skip any additional preparatory step, you can do that. You can even go directly to step 6 and run CAMEOX directly to generate entanglement proposals using the DATANGLE pre-build and pre-computed CAMEOX required files for this example.
 
 ## Singularity container
 
