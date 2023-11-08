@@ -124,7 +124,7 @@ It is essential to connect the local directory with input data (and outputs late
 
 #### End-to-end example for an entanglement
 
-The eight example steps detailed below correspond to eight different container apps (entry points to the container using the Scientific Filesystem standard) with names highlighted in bold. These steps match the enumerated in the paper's Figure 1. 
+The eight example steps detailed below correspond to eight different container apps (entry points to the container using the Scientific Filesystem standard) with names highlighted in bold. These steps match the enumerated in the paper's Figure 1A (top subfigure). 
 
 A preparatory step ("step 0") is needed to provide some required files:
 * A fasta version of the UniProt (or format-compatible) DB for the search of homologs using HMM models in order to build the MSAs, to be placed on `/path/datangle/dbs`; for instance, the path to the UniRef100 DB fasta file would be `/path/datangle/dbs/uniref100.fasta`. We don't provided these DBs as they are large files that are updated often —we recommend to use a current version.
@@ -200,6 +200,26 @@ Final results of this step will be placed in `/path/datangle/output/aroB_pf5_ure
   * Text tables in `*.csv` files with data and metadata,
   * Pandas dataframes serialized and compressed in Binary tables compressed in `*.pkl.bz2` files.
 
+
+#### Further examples
+
+##### Using the analysis app of the container to run a customized downstream analysis notebook
+
+One can easily imagine a situation were a user may want to extend or modify the GENTANGLE downstream analysis Jupyter notebook, for instance, to add additional plots or to exclude some sampling methods. There is no need to any local installation of software with the next procedure:
+1. Clone the GENTANGLE repository in a local directory, such as `/mypath/gentangle`
+3. Copy `/mypath/gentangle/notebooks/Gentangle_downstream.ipynb` to a location that will be bind to the container, such as '/path/datangle/'
+```
+cp /mypath/gentangle/notebooks/Gentangle_downstream.ipynb /path/datangle/
+```
+3. Use your preferred editor to modify `/path/datangle/Gentangle_downstream.ipynb`, but please do not modify the name of the variables in the PARAMETERS cell, though you can modify their (default) value.
+4. Open a containerized shell within the `analysis` app with: 
+```
+singularity shell --app analysis --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif
+```
+5. Process the modified notebook with `papermill` using the same parameters that you would pass to the `analysis` app, for instance:
+```
+papermill --request-save-on-cell-execute --progress-bar -k python3 /scif/data/cameox/Gentangle_downstream.ipynb /scif/data/cameox/output/aroB_pf5_uref100_infA_pf5_uref100_p1/Gentangle_downstream_out.ipynb -p PROTa aroB_pf5_uref100 -p PROTb infA_pf5_uref100 -p FRAME p1 -p POP_SIZE_THRESHOLD 500 -p ITERS_THRESHOLD 1 -p NUM_ERP 2 -p SAMPLE_SIZE 250 -p OVERDEN_NUM 3 -p OVERDEN_PEN 0.2 -p OVERDEN_BIN 25
+```
 
 
 
