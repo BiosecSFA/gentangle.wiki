@@ -53,7 +53,7 @@ Check the size of the next large data files:
 
 ### Overview
 
-Singularity is a software used to bring containers and reproducibility to scientific computing and the high performance computing (HPC) world. Another common software used for containerization is Docker. We created a container image with all software tools used in this pipeline pre-installed. The software tools can be run either as apps using the commands in this tutorial, or interactively from a virtual machine created from the singularity image.  
+Singularity is a software used to bring containers and reproducibility to scientific computing and the high performance computing (HPC) world. Another common software used for containerization is Docker. We created a container image with all software tools used in this pipeline pre-installed. The software tools can be run either as apps using the commands in this tutorial, or interactively from a container created from the singularity image.  
 
 ### Requirements
 
@@ -231,7 +231,7 @@ Final results of this step will be placed in `/path/datangle/output/aroB_pf5_ure
 
 #### Running parts of the pipeline interactively 
 
-For debugging purposes, or for exploring more fine-grained options of each step from the tutorial above, it might be useful to start a virtual machine using the CAMEOX singularity container image. 
+For debugging purposes, or for exploring more fine-grained options of each step from the tutorial above, it might be useful to start a container using the CAMEOX singularity container image. 
 
 ```
 singularity shell --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif
