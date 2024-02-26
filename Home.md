@@ -206,7 +206,7 @@ NOTE: The next step assumes that you have run the previous steps for the two gen
 singularity run --cleanenv --env THREADS=256 --app cameox --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif /scif/data/cameox/paramfiles/aroB_infA_pf5_uref100_debug.txt -n rand -l rand -g -g
 ```
 
-7. **outparser**: Post-CAMEOX step to retrieve detailed results for the `3Tgcn6kD` (please use your desired barcode instead) run of CAMEOX, warning this step can take on the order of 15 minutes to run with default settings:
+7. **outparser**: Post-CAMEOX step to retrieve detailed results for the `3Tgcn6kD`. The barcodes are generated automatically per run in order to avoid overlap in filenames and content. Please replace `3Tgcn6kD` with the barcode of your own run of CAMEOX. The automatically generated barcode can be found in `/path/datangle/output/*/summary_*csv`. Warning: this step can take on the order of 15 minutes to run with default settings:
 ```
 singularity run --cleanenv --app outparser --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif 3Tgcn6kD aroB_pf5_uref100 infA_pf5_uref100
 ```
