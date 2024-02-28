@@ -4,7 +4,7 @@ Welcome to the GENTANGLE wiki!
 
 Here you can find useful links and updated documentation about GENTANGLE (Gene Tuples ArraNGed in overLapping Elements), a high performance containerized pipeline for the computational design of two overlapping genes translated in different reading frames of the genome. GENTANGLE can be used to design and test gene entanglements for microbial engineering projects using arbitrary sets of user specified gene pairs.
 
-Details about the different parts of the pipeline and how to use them to obtain and analyze entangled variants are provided in the different pages of this wiki. For licensing information please see the repository.
+[CAMEOX (CAMEOs eXtended)](https://github.com/BiosecSFA/CAMEOX), a parallelized and enhanced version of [CAMEOS](https://github.com/wanglabcumc/CAMEOS), is at the core of the GENTANGLE pipeline. Details about the different parts of the pipeline and how to use them to obtain and analyze entangled variants are provided in the different pages of this wiki. For licensing information please see the repository.
 
 ## Requirements
 
