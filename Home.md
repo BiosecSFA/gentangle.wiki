@@ -1,18 +1,22 @@
+# GENTANGLE
+
 Welcome to the GENTANGLE wiki! 
 
-Here you can find useful links and updated documentation about this tool. For licensing information please see the repository.
+Here you can find useful links and updated documentation about GENTANGLE (Gene Tuples ArraNGed in overLapping Elements), a high performance containerized pipeline for the computational design of two overlapping genes translated in different reading frames of the genome. GENTANGLE can be used to design and test gene entanglements for microbial engineering projects using arbitrary sets of user specified gene pairs.
+
+Details about the different parts of the pipeline and how to use them to obtain and analyze entangled variants are provided. For licensing information please see the repository.
 
 ## DATANGLE 
 
 ### Overview
 
-The [DATANGLE](https://github.com/BiosecSFA/DATANGLE) (DATA for genTANGLE) repository contains example data for [GENTANGLE](https://github.com/BiosecSFA/gentangle) protein entanglement pipeline. The data can be used in examples to quickly run the different entry points on GENTANGLE's Singularity container, as shown below in this page. It is important to bind the local directory containing the data with a specific directory within the container (see details below). In the examples below in this wiki page, we will assume that you have installed DATANGLE in `/path/datangle` where `/path` is whatever path you may have chosen.
+The [DATANGLE](https://github.com/BiosecSFA/DATANGLE) (DATA for genTANGLE) repository contains data for [GENTANGLE](https://github.com/BiosecSFA/gentangle) protein entanglement pipeline. The purpose of DATANGLE is providing both a prepared directory structure and pre-populated example data for GENTANGLE. This data can be used in examples to quickly run the different entry points on GENTANGLE's Singularity container, as shown below in this page. It is important to bind the local directory containing the data with a specific directory within the container (see details below). In the examples below in this wiki page, we will assume that you have installed DATANGLE in `/path/datangle` where `/path` is whatever path you may have chosen.
 
 ### Required data for running GENTANGLE
 
 #### Getting DATANGLE repo 
 
-The DATANGLE repo will provide the necessary files and file structures to run the CAMEOX pipeline. You can download it using git:
+The DATANGLE repo will provide the necessary files and file structures to run the GENTANGLE pipeline. You can download it using git:
 ```git clone https://github.com/BiosecSFA/datangle.git```
 
 
