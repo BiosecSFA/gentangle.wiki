@@ -9,7 +9,7 @@ We recommend to clone the DATANGLE repo as it provides:
 
 ## Getting the protein database
 
-A protein database is required for finding sequences homologous to your genes of interest in order to build the protein multiple sequence alignments required by CAMEOX. If you are entangling your own genes and not testing the pipeline using our provided examples, you will need to download [Uniprot's UniRef100 or UniRef90 databases](https://www.uniprot.org/help/uniref) and place it/them at the `/path/datangle/dbs` directory. They are huge databases so you will need some free space for them. uniref90.fasta for example is 81G as of Febuary 2024. 
+A protein database is required for finding sequences homologous to your genes of interest in order to build the protein multiple sequence alignments required by CAMEOX. If you are entangling your own genes and not testing the pipeline using our provided examples, you will need to download [Uniprot's UniRef100 or UniRef90 databases](https://www.uniprot.org/help/uniref) and place it/them at the `/path/datangle/dbs` directory. They are huge databases so you will need some free space for them as indicated in the requirements: `uniref90.fasta` for example is 86 GB as of April 2024. 
 
 ## Custom input gene sequences 
 
