@@ -7,7 +7,7 @@ We recommend to clone the DATANGLE repo as it provides:
 2. Example files with GENTANGLE inputs and outputs,
 3. All the intermediate files to be able to independently test any step of the GENTANGLE pipeline with the Singularity container and using the example entanglement of infA and aroB (these two genes are entangled in [the original CAMEOS paper](https://www.science.org/doi/full/10.1126/science.aav5477)).
 
-Please see details on the [[wiki DATANGLE page|DATANGLE]].
+Please see details on the [[DATANGLE|DATANGLE]] wiki page.
 
 ## Getting the protein database
 
