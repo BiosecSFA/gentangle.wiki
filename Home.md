@@ -10,12 +10,20 @@ Here you can find useful links and updated documentation about GENTANGLE (Gene T
 
 As with many pieces of software, the requirement of the GENTANGLE pipeline depends on the use case. If the target are generating tens of thousands of entangled variants for many proteins-pairs in a reasonable amount of time, an HPC platform is almost unavoidable. For less demanding use cases, a multi-core Linux machine should be enough. 
 
+GENTANGLE's Singularity container comes in two flavors, the standard (CPU-only) and the GPU, which provides explicit support for Nvidia/CUDA.
+
+### Minimum configuration 
+
+* Operating system: GNU/Linux (native or via virtual machine)
+* Storage: 3 GB when using pre-built MSA for the gene pairs
+* Container: only `gentangle` Singularity image
+
 ### Preferred configuration
 
-* Operating system: GNU/Linux (mandatory)
-* CPU: multi-core processor (recommended)
-* GPU: CUDA-compatible GPU card (recommended)
-* Storage: 200 GB of free space recommended, at least 20 GB.
+* Operating system: GNU/Linux
+* CPU: multi-core processor
+* Storage: 200 GB of free space if building MSA from scratch, 20 GB of free space otherwise but when using the `gentangle_gpu` Singularity image.
+* GPU: if GPU acceleration is desired when training the MRF models, a CUDA-compatible GPU card is required and then the `gentangle_gpu` Singularity image should be used.
 
 ### Alternative configurations
 
