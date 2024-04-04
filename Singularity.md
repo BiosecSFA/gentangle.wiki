@@ -7,11 +7,15 @@ Singularity is a software used to bring containers and reproducibility to scient
 ## Requirements
 
 ### Singularity software
-The Singularity container encapsulates all the many required dependencies. Of course, you still need [Singularity](https://sylabs.io/singularity/) software to be able to run the container in your machine. Singularity is usually installed on HPC systems, but an administrator may install it from [source](https://docs.sylabs.io/guides/3.11/admin-guide/admin_quickstart.html#installation-from-source) or from [RPM/DEB packages](https://docs.sylabs.io/guides/3.11/admin-guide/admin_quickstart.html#installation-from-rpm-deb-packages). Additional methods are detailed in the [installation section of the Admin Guide](https://docs.sylabs.io/guides/3.11/admin-guide/installation.html) and quick installation in the [quick installation steps of the User Guide](https://docs.sylabs.io/guides/3.11/user-guide/quick_start.html#quick-installation-steps). 
+The GENTANGLE Singularity container encapsulates all the many required dependencies. Of course, you still need [Singularity](https://sylabs.io/singularity/) software to be able to run the container in your machine. Singularity is usually installed on HPC systems, but an administrator may install it from [source](https://docs.sylabs.io/guides/3.11/admin-guide/admin_quickstart.html#installation-from-source) or from [RPM/DEB packages](https://docs.sylabs.io/guides/3.11/admin-guide/admin_quickstart.html#installation-from-rpm-deb-packages). Additional methods are detailed in the [installation section of the Admin Guide](https://docs.sylabs.io/guides/3.11/admin-guide/installation.html) and quick installation in the [quick installation steps of the User Guide](https://docs.sylabs.io/guides/3.11/user-guide/quick_start.html#quick-installation-steps). 
 
 ### Singularity image download
 
-You can download the image (~15GB) from [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif) using your preferred software supporting anonymous ftp download.
+You can download the image in two different versions:
+* Default/CPU-only (~1.5GB), from either:
+  * Sylabs public Singularity Cloud Library at [https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif](https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif).
+  * LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif) using your preferred software supporting anonymous ftp download.
+* GPU-enabled (~15GB), from LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif) using your preferred software supporting anonymous ftp download.
 
 ### Singularity image inspection (optional)
 
@@ -19,7 +23,7 @@ You may inspect the metadata of the container with the next command:
 ```
 singularity inspect gentangle.sif
 ```
-Container version should be 0.1.1 or higher and build date September 2023 or later.
+Container version should be 1.0.0 or higher and build date April 2024 or later.
 
 ### Singularity image verification (optional)
 
@@ -56,6 +60,7 @@ singularity inspect --list-apps gentangle.sif
 
 And you may get a list of apps similar to the next one, depending on your version of the container:
 ```
+analysis
 cameox
 ccmpred
 hhsuite
@@ -84,6 +89,7 @@ And you should get something like the next output:
             <frame> = p1
             <fasta> = all
             <CAMEOX_output_path> = $SCIF_APPDATA_cameox/output
+    Example: singularity run --cleanenv --app outparser --mount type=bind,source=/home/user/datangle,dst=/scif/data/cameox gentangle.sif saRGGj2F aroB_pf5_uref90 infA_pf5_uref90 p1
 ```
 
 ### Binding the data directory
