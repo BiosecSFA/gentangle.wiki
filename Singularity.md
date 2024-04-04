@@ -1,4 +1,4 @@
-# Singularity container
+# Running the pipeline via the Singularity container
 
 ## Overview
 
