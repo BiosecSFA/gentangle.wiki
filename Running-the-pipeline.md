@@ -13,7 +13,10 @@ The GENTANGLE Singularity container encapsulates all the many required dependenc
 
 You can download the image in two different versions:
 * Default/CPU-only (~1.5GB), from either:
-  * Sylabs public Singularity Cloud Library at [https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif](https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif).
+  * Sylabs public Singularity Cloud Library at [https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif](https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif). The container should be accessible with the following command: 
+```
+singularity pull gentangle.sif library://khyox/gentangle/gentangle.sif
+```
   * LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif) using your preferred software supporting anonymous ftp download.
 * GPU-enabled (~15GB), from LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif) using your preferred software supporting anonymous ftp download.
 
