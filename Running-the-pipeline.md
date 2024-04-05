@@ -67,7 +67,7 @@ And you may get a list of apps similar to the next one, depending on your versio
 
 * analysis - collate output from CAMEOX run and  generate ranked candidate solutions and interactive visualization of solutions
 * cameox – run the HMM and MRF optimization for a gene pair
-* ccmpred - underlying software to train MRF models. mrftrain calls ccmpred in pipeline. 
+* ccmpred - underlying software to train MRF models. Not called directly by pipeline, the mrftrain component of ccmpred is called in pipeline. 
 * hhsuite - HMMER software suite. Not called directly in pipeline, individual components hmmer and hmmtrain are called directly.
 * hmmer – generate initial alignment with target protein searched against UniRef
 * hmmtrain – train hidden Markov protein models (HMMs) for initial seed sequences to be refined by MRF model
