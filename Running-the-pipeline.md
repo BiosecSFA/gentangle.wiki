@@ -17,7 +17,7 @@ You can download the image in two different versions:
   * LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif) using your preferred software supporting anonymous ftp download.
 * GPU-enabled (~15GB), from LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif) using your preferred software supporting anonymous ftp download.
 
-The GPU-enabled version has been built with explicit support for Nvidia/CUDA GPU platforms. While the training of MRF models can be done with just CPUs, it can be substantially accelerated when using a GPU. Please see below details about how to accomplish this in the **mrftrain** step of [[End-to-end example|Singularity#End-to-end-example-for-an-entanglement]].
+The GPU-enabled version has been built with explicit support for Nvidia/CUDA GPU platforms. While the training of MRF models can be done with just CPUs, it can be substantially accelerated when using a GPU. Please see below details about how to accomplish this in the **mrftrain** step of [[End-to-end example|Running-the-pipeline#End-to-end-example-for-an-entanglement]].
 
 ### Singularity image inspection (optional)
 
@@ -103,9 +103,9 @@ It is essential to connect the local directory with input data (and outputs late
 
 The eight example steps detailed below correspond to eight different container apps (entry points to the container using the Scientific Filesystem standard) with names highlighted in bold. These steps match the enumerated in the paper's Figure 1A (top subfigure). 
 
-A preparatory step ("step 0") is needed to provide some required files:
-* A fasta version of the UniProt (or format-compatible) DB for the search of homologs using HMM models in order to build the MSAs, to be placed on `/path/datangle/dbs`; for instance, the path to the UniRef100 DB fasta file would be `/path/datangle/dbs/uniref100.fasta`. We don't provided these DBs as they are large files that are updated often —we recommend to use a current version.
-* Files required by CAMEOX (this is already provided with DATANGLE): parameters for the runs and the sequences of the proteins in amino acids and nucleotides (see [CAMEOX repo README](https://github.com/BiosecSFA/CAMEOX) for details.
+A preparatory step ("step 0") is needed to provide some required input data for the pipeline (please see [[input wiki page|input]] for further details):
+* Some files required by CAMEOX (this is already provided with DATANGLE): parameters for the runs and the sequences of the proteins in amino acids and nucleotides .
+* In the user plans to generate their own alignments from scratch (step 1 of the pipeline), a protein DB in fasta format is required for the search of homologs using HMM models in order to build the MSAs. This can even be a potentially huge DB such as one from metagenomic analysis, but we recommend atleast a version of UniProt's UniRef DBs. The DB should be placed on `/path/datangle/dbs`; for instance, the path to the UniRef100 DB fasta file would be `/path/datangle/dbs/uniref100.fasta`. We don't provide these DBs as they are large files that are updated often —we recommend to use a current version.
 
 #### Per individual gene to be entangled
 
