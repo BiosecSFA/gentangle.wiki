@@ -185,6 +185,7 @@ Final results of this step will be placed in `/path/datangle/output/aroB_pf5_ure
   * Text tables in `*.csv` files with data and metadata,
   * Pandas dataframes serialized and compressed in Binary tables compressed in `*.pkl.bz2` files.
 
+More information on output data is given in the [output](https://github.com/BiosecSFA/gentangle/wiki/output) section and in particular descriptions of the different criteria used to ranked solutions for experimental testing. 
 
 ### Running parts of the pipeline interactively 
 
