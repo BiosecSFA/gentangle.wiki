@@ -1,6 +1,6 @@
 # Understanding GENTANGLE output
 
-Reported solutions are given in the outputs subdirectory where a subdirectory is created in the form of {$gene1}\_{$db1}\_{$gene2}\_{$db2} where db1/db2 is the UniRef database used to build MSAs and fitness models and gene1 and gene2 are the gene entanglement pairs.
+Reported solutions are given in the outputs subdirectory where a subdirectory is created in the form of {$gene1}\_{$db1}\_{$gene2}\_{$db2} where db1/db2 is the UniRef database used to build MSAs and fitness models and gene1 and gene2 are the gene entanglement pairs. Output is generated running the 'analysis' app in the Singularity container.
 
 All solutions are given in the file summary_{$RUN_ID}.csv where RUN_ID is a unique pipeline generated identifier for the instance of the pipeline run to generate entanglement pairs.
 
