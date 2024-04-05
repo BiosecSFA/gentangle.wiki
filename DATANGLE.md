@@ -4,7 +4,7 @@ The [DATANGLE](https://github.com/BiosecSFA/DATANGLE) (DATA for genTANGLE) repos
 
 ## Overview
 
-The purpose of DATANGLE is providing both a prepared directory structure and pre-populated example data for GENTANGLE. This data can be used in examples to quickly run the different entry points on GENTANGLE's Singularity container (please see details [here](https://github.com/BiosecSFA/gentangle/wiki/Singularity)). It is important to bind the local directory containing the data with a specific directory within the container (see details below). In the examples below in this wiki page, we will assume that you have installed DATANGLE in `/path/datangle` where `/path` is whatever path you may have chosen.
+The purpose of DATANGLE is providing both a prepared directory structure and pre-populated example data for GENTANGLE. This data can be used in examples to quickly run the different entry points on GENTANGLE's Singularity container (please see details [here](https://github.com/BiosecSFA/gentangle/wiki/Running-the-pipeline)). It is important to bind the local directory containing the data with a specific directory within the container (see details below). In the examples below in this wiki page, we will assume that you have installed DATANGLE in `/path/datangle` where `/path` is whatever path you may have chosen.
 
 ## Getting the DATANGLE repo 
 
