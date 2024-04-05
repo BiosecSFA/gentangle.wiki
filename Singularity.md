@@ -7,7 +7,7 @@ Singularity is a software used to bring containers and reproducibility to scient
 ## Requirements
 
 ### Singularity software
-The GENTANGLE Singularity container encapsulates all the many required dependencies. Of course, you still need [Singularity](https://sylabs.io/singularity/) software to be able to run the container in your machine. Singularity is usually installed on HPC systems, but an administrator may install it from [source](https://docs.sylabs.io/guides/3.11/admin-guide/admin_quickstart.html#installation-from-source) or from [RPM/DEB packages](https://docs.sylabs.io/guides/3.11/admin-guide/admin_quickstart.html#installation-from-rpm-deb-packages). Additional methods are detailed in the [installation section of the Admin Guide](https://docs.sylabs.io/guides/3.11/admin-guide/installation.html) and quick installation in the [quick installation steps of the User Guide](https://docs.sylabs.io/guides/3.11/user-guide/quick_start.html#quick-installation-steps). 
+The GENTANGLE Singularity container encapsulates all the many required dependencies. Of course, you still need [Singularity](https://sylabs.io/singularity/) software to be able to run the container in your machine. Singularity is usually installed on HPC systems, but an administrator may install it from [source](https://docs.sylabs.io/guides/latest/admin-guide/admin_quickstart.html#installation-from-source) or from [RPM/DEB packages](https://docs.sylabs.io/guides/latest/admin-guide/admin_quickstart.html#installation-from-rpm-deb-packages). Additional methods are detailed in the [installation section of the Admin Guide](https://docs.sylabs.io/guides/latest/admin-guide/installation.html) and quick installation in the [quick installation steps of the User Guide](https://docs.sylabs.io/guides/3.11/user-guide/quick_start.html#quick-installation-steps). For running the GENTANGLE Singularity container, we recommend a recent Singularity version, at least 3.11. 
 
 ### Singularity image download
 
@@ -16,6 +16,8 @@ You can download the image in two different versions:
   * Sylabs public Singularity Cloud Library at [https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif](https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif).
   * LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif) using your preferred software supporting anonymous ftp download.
 * GPU-enabled (~15GB), from LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif) using your preferred software supporting anonymous ftp download.
+
+The GPU-enabled version has been built with explicit support for Nvidia/CUDA GPU platforms. While the training of MRF models can be done with just CPUs, it can be substantially accelerated when using a GPU. Please see below details about how to accomplish this in the **mrftrain** step of [[End-to-end example|Singularity#End-to-end-example-for-an-entanglement]].
 
 ### Singularity image inspection (optional)
 
@@ -94,7 +96,7 @@ And you should get something like the next output:
 
 ### Binding the data directory
 
-It is essential to connect the local directory with input data (and outputs later), such as DATANGLE, to a specific directory inside the container. The bind is done with the next arguments in the singularity command line: `--mount type=bind,source=/path/datangle,dst=/scif/data/cameox`
+It is essential to connect the local directory with input data (and outputs later), such as DATANGLE, to a specific directory inside the container. The bind is done with the next arguments in the singularity command line: `--mount type=bind,source=/path/datangle,dst=/scif/data/cameox`. Alternatively, if you do not have a path containing ':', you can use the next syntax instead of the `--mount` option: `--bind /path/datangle:/scif/data/cameox`. This alternative syntax may be the only choice to set this in the command line if you are using an old version of Singularity. 
 
 
 ### End-to-end example for an entanglement
