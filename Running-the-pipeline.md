@@ -65,18 +65,18 @@ singularity inspect --list-apps gentangle.sif
 
 And you may get a list of apps similar to the next one, depending on your version of the container:
 
-analysis - collate output from CAMEOX run and  generate ranked candidate solutions and interactive visualization of solutions
-cameox – run the HMM and MRF optimization for a gene pair
-ccmpred - underlying software to train MRF models. mrftrain calls ccmpred in pipeline. 
-hhsuite - HMMER software suite. Not called directly in pipeline, individual components hmmer and hmmtrain are called directly.
-hmmer – generate initial alignment with target protein searched against UniRef
-hmmtrain – train hidden Markov protein models (HMMs) for initial seed sequences to be refined by MRF model
-Julia – command line interpreter to run Julia code
-mrftrain – train Markov random field (MRF) protein fitness model
-outparser – collect statistics from the final set of CAMEOX runs
-ppmsa – generate curated multiple sequence alignment for designated protein from initial hmmer alignment 
-python – command line interpreter to run Python code
-summarize – retrieve the scoring parameters from training models to be used in downstream cameox runs
+* analysis - collate output from CAMEOX run and  generate ranked candidate solutions and interactive visualization of solutions
+* cameox – run the HMM and MRF optimization for a gene pair
+* ccmpred - underlying software to train MRF models. mrftrain calls ccmpred in pipeline. 
+* hhsuite - HMMER software suite. Not called directly in pipeline, individual components hmmer and hmmtrain are called directly.
+* hmmer – generate initial alignment with target protein searched against UniRef
+* hmmtrain – train hidden Markov protein models (HMMs) for initial seed sequences to be refined by MRF model
+* julia – command line interpreter to run Julia code
+* mrftrain – train Markov random field (MRF) protein fitness model
+* outparser – collect statistics from the final set of CAMEOX runs
+* ppmsa – generate curated multiple sequence alignment for designated protein from initial hmmer alignment 
+* python – command line interpreter to run Python code
+* summarize – retrieve the scoring parameters from training models to be used in downstream cameox runs
 
 You can retrieve usage and help information of each one of the apps. For instance, for details about the `outparse` app that parses the output of CAMEOX you can execute the next line:
 ```
