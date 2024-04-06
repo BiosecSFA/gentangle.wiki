@@ -101,7 +101,7 @@ And you should get something like the next output:
 It is essential to connect the local directory with input data (and outputs later), such as DATANGLE, to a specific directory inside the container. The bind is done with the next arguments in the singularity command line: `--mount type=bind,source=/path/datangle,dst=/scif/data/cameox`. Alternatively, if you do not have a path containing ':', you can use the next syntax instead of the `--mount` option: `--bind /path/datangle:/scif/data/cameox`. This alternative syntax may be the only choice to set this in the command line if you are using an older version of Singularity. 
 
 
-### End-to-end example for an entanglement
+## End-to-end example for an entanglement
 
 __The eight steps detailed below correspond to eight different container apps__ (entry points to the container using the Scientific Filesystem standard), with names highlighted in bold. These steps match the enumerated in the paper's Figure 1A (top subfigure). We provide examples for each one of the steps using data in DATANGLE for a infA⥂aroB entanglement, but the user can easily use the examples as a template for their own gene pair.
 
@@ -109,7 +109,7 @@ __The eight steps detailed below correspond to eight different container apps__ 
     * Some files required by CAMEOX (this is already provided with DATANGLE): parameters for the runs and the sequences of the proteins in fasta format for both amino acids and nucleotides.
     * In the user plans to generate their own alignments from scratch (step 1 of the pipeline), a protein DB in fasta format is required for the search of homologs using HMM models in order to build the MSAs. This can even be a potentially huge DB such as one from metagenomic analysis, but we recommend at least a version of UniProt UniRef DBs. The DB should be placed on `/path/datangle/dbs`; for instance, the path to the UniRef100 DB fasta file would be `/path/datangle/dbs/uniref100.fasta`. We don't provide these DBs as they are large files that are updated often —we recommend to use a current version.
 
-#### Per individual gene to be entangled
+### Per individual gene to be entangled
 
 ***
 
@@ -178,7 +178,7 @@ __The eight steps detailed below correspond to eight different container apps__ 
     ```
 ***
 
-#### Per entanglement (involving the couple of genes to be entangled)
+### Per entanglement (involving the couple of genes to be entangled)
 
 NOTE: The next step assumes that you have run the previous steps for the two genes to be entangled, which are `infA_pf5_uref100` and `aroB_pf5_uref100` in this example that follows [DATANGLE](https://github.com/BiosecSFA/DATANGLE) data.
 
