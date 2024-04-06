@@ -63,20 +63,20 @@ The different apps are different points of entry into the container that follow 
 singularity inspect --list-apps gentangle.sif
 ```
 
-And you may get a list of apps similar to the next one, depending on your version of the container:
+And you may get a list of apps in alphabetical order similar to the next one, depending on your version of the container:
 
-* analysis - Collate output from CAMEOX run and  generate ranked candidate solutions and interactive visualization of solutions.
-* cameox – Run the HMM and MRF optimization for a gene pair.
-* ccmpred - Software to train MRF models. Not called directly by pipeline, the mrftrain wrapper calls ccmpred in pipeline. 
-* hhsuite - HMMER software suite. Not called directly in pipeline, individual components hmmer and hmmtrain are called directly.
-* hmmer – Generate initial alignment with target protein searched against UniRef.
-* hmmtrain – Train hidden Markov protein models (HMMs) for initial seed sequences to be refined by MRF model.
-* julia – Command line interpreter to run Julia code.
-* mrftrain – Train Markov random field (MRF) protein fitness model.
-* outparser – Collect statistics from the final set of CAMEOX runs.
-* ppmsa – Generate curated multiple sequence alignment for designated protein from initial hmmer alignment .
-* python – Command line interpreter to run Python code.
-* summarize – Retrieve the scoring parameters from training models to be used in downstream cameox runs.
+* **analysis** - Collate output from CAMEOX run and generate ranked candidate solutions and interactive visualization of solutions.
+* **cameox** – Run CAMEOX, using HMM and MRF optimization to generate entangled variants of a gene pair.
+* ccmpred - Auxiliary entry point to CCMpred software (not intended to be used directly as part of the pipeline, use mftrain instead). 
+* hhsuite - Auxiliary entry point to HH-suite software (not intended to be used directly as part of the pipeline, use ppmsa instead).
+* **hmmer** – Generate initial alignments with target protein searched against a protein database such as UniRef100 using HMMER suite.
+* **hmmtrain** – Train hidden Markov protein models (HMMs) for initial seed sequences to be refined by MRF model.
+* julia –  Auxiliary entry point to Julia framework (not intended to be used directly as part of the pipeline).
+* **mrftrain** – Train Markov random field (MRF) protein fitness model.
+* **outparser** – Parse results from the output dataset of CAMEOX runs.
+* **ppmsa** – Generate curated multiple sequence alignment for designated protein from initial alignment obtained with hhmer app.
+* python – Auxiliary entry point to Python framework (not intended to be used directly as part of the pipeline).
+* **summarize** – Retrieve the scoring parameters from training models to be used in downstream cameox runs.
 
 You can retrieve usage and help information of each one of the apps. For instance, for details about the `outparse` app that parses the output of CAMEOX you can execute the next line:
 ```
