@@ -226,21 +226,21 @@ NOTE: The next step assumes that you have run the previous steps for the two gen
 
 ***
 
-### Running parts of the pipeline interactively 
+### More advanced examples
 
-For debugging purposes, or for exploring more fine-grained options of each step from the tutorial above, it might be useful to start a container using the CAMEOX singularity container image. 
+#### Running parts of the pipeline interactively 
+
+For debugging purposes, or for exploring more fine-grained options of each step from the tutorial above, it might be useful to start a shell within the CAMEOX singularity container image. 
 
 ```
 singularity shell --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif
 ```
 
-The bash commands ran at each stop is located in `/scif/apps/*/scif/runscript`. You can run all the softward tools used in this pipeline directly from bash, such as `jackhmmer`, `hmmbuild`, `ccmpred`, `evcouplings`, `ppmsa`, `julia`, `jupyter` and many more. 
-
-### Further examples
+The bash commands ran at each step are located in `/scif/apps/*/scif/runscript`. You can run all the software tools used in this pipeline directly from the bash shell, such as `jackhmmer`, `hmmbuild`, `ccmpred`, `hhfilt`, `julia`, `python`, `jupyter` and many more. You can also do the same but initiating the shell for a specific app (point of entry to the container) with the `--app [appname]` to have a better environment for a specific program.
 
 #### Using the analysis app of the container to run a customized downstream analysis notebook
 
-One can easily imagine a situation were a user may want to extend or modify the GENTANGLE downstream analysis Jupyter notebook, for instance, to add additional plots or to exclude some sampling methods. There is no need to any local installation of software with the next procedure:
+One can easily imagine a situation where a user may want to extend or modify the GENTANGLE downstream analysis Jupyter notebook, for instance, to add additional plots or to exclude some sampling methods. There is no need to any local installation of software with the next procedure:
 1. Clone the GENTANGLE repository in a local directory, such as `/mypath/gentangle`
 2. Copy `/mypath/gentangle/notebooks/Gentangle_downstream.ipynb` to a location that will be bind to the container, such as '/path/datangle/'
     ```
