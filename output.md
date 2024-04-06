@@ -38,8 +38,7 @@ Try selecting the Pareto option for the two different OVERLAP_POSITION values to
 
 [Example Interactive Output](https://biosecsfa.github.io/gentangle/iplot_aroB_pf5_uref100_infA_pf5_uref100_sampled_vars_paper.html)
 
-
-
 Note, the final solutions are automatically placed in the csv files in the output directory.
 
+In addition to the csv files there are additional data files storing scores, parameters and statistics, which can be used to better understand patterns in the proposed solution sets.  These files can be evaluated using the provided example [notebook](https://github.com/BiosecSFA/gentangle/blob/main/notebooks/Gentangle_downstream.ipynb)
 
