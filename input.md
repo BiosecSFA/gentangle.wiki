@@ -44,3 +44,5 @@ mv gene1.refseq.fa /path/datatangle/msas/gene1/
 `gene1.refseq.fa` is a standard fasta file containing the protein sequence of gene1, with header `>gene1`
 
 You will specify the second gene with the same procedure. You can replace gene1 with any unique name of your gene, but they need to be consistent in the path, filename and fasta header. 
+
+Once the custom input genes are setup you can then follow steps outlined the [end-to-end](https://github.com/BiosecSFA/gentangle/wiki/Running-the-pipeline#per-individual-gene-to-be-entangled) example to build the multiple sequence alignment, which are steps 1 and 2; build the protein fitness models, which are steps 3 and 4; and then organize the various files (such as the jld) files in step 5.  Once steps 1-5 are complete, the entanglement search is run as step 6 and evaluation of output is done in steps 7 and 8.
