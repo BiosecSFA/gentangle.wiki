@@ -98,7 +98,7 @@ And you should get something like the next output:
 
 ### Binding the data directory
 
-It is essential to connect the local directory with input data (and outputs later), such as DATANGLE, to a specific directory inside the container. The bind is done with the next arguments in the singularity command line: `--mount type=bind,source=/path/datangle,dst=/scif/data/cameox`. Alternatively, if you do not have a path containing ':', you can use the next syntax instead of the `--mount` option: `--bind /path/datangle:/scif/data/cameox`. This alternative syntax may be the only choice to set this in the command line if you are using an old version of Singularity. 
+It is essential to connect the local directory with input data (and outputs later), such as DATANGLE, to a specific directory inside the container. The bind is done with the next arguments in the singularity command line: `--mount type=bind,source=/path/datangle,dst=/scif/data/cameox`. Alternatively, if you do not have a path containing ':', you can use the next syntax instead of the `--mount` option: `--bind /path/datangle:/scif/data/cameox`. This alternative syntax may be the only choice to set this in the command line if you are using an older version of Singularity. 
 
 
 ### End-to-end example for an entanglement
