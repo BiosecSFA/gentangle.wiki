@@ -32,7 +32,10 @@ In the same directory where you have cloned the DATANGLE repository issue the ne
 git lfs pull
 ```
 
+**IMPORTANT**: If you get an error from GitHub refusing to download the files related to the bandwidth quota of the LFS service, please contact the authors as soon as possible using your preferred method —opening an issue in the repository is a totally valid choice. Contrary to other providers, GitHub charges for the bandwidth of the LFS service even for public/educational/research projects by using data packages. As of April 2024, git LFS receives 1 GiB of free storage and 1 GiB a month of free bandwidth on GitHub. With our LFS files reaching 2/3 of the free quota for the storage, the bandwidth is quickly exhausted when the users clone the repository and pull the files from the GitHub LFS server. It is easy that the free bandwidth (or successive data packages) get exhausted before we can purchase an upgrade. If you find this situation, please reach out to us at your early convenience.
+
 ### Check the data
 Check the size of the next large data files:
 * `/path/datangle/jlds/aroB_pf5_uref100.jld` ~ 451 MB
 * `/path/datangle/jlds/infA_pf5_uref100.jld` ~ 17.5 MB
+* `/path/datangle/msas/aroB_pf5_uref100.sto` ~ 203 MB
