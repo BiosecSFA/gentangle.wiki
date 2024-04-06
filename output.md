@@ -29,10 +29,10 @@ As general guidance, where there is more confidence in the protein fitness model
 
 The interactive graphical representation of the output is shown in the link below, this html file is generated as part of the output to manually examine individual solutions.
 Double click on each type of sampling strategy to see what candidate solutions are selected.  The options are:
-pareto\_{$OVERLAP_POSITON}
-multy\_{$OVERLAP_POSITON}
-overden\_{$OVERLAP_POSITON}
-random\_{$OVERLAP_POSITON}
+pareto\_{$OVERLAP_POSITION}
+multy\_{$OVERLAP_POSITION}
+overden\_{$OVERLAP_POSITION}
+random\_{$OVERLAP_POSITION}
 
 Try selecting the Pareto option for the two different OVERLAP_POSITION values to see how the model favors one entanglement position over the the other.
 
