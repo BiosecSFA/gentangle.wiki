@@ -16,13 +16,21 @@ While this is not technically a requirement, we strongly recommend to clone the 
 
 Please see details on the [[DATANGLE|DATANGLE]] wiki page.
 
-## Getting the protein database
+## Protein database 
 
-A protein database is required for finding sequences homologous to your genes of interest in order to build the protein multiple sequence alignments required by CAMEOX. 
+### Do I need to download the database?
 
-If you are entangling your own genes and not testing the pipeline using our provided examples, you will need to download [Uniprot's UniRef100 or UniRef90 databases](https://www.uniprot.org/help/uniref) and place it/them at the `/path/datangle/dbs` directory. They are huge databases so you will need some free space for them as indicated in the requirements: `uniref90.fasta` for example is 86 GB as of April 2024. The databases can be download from [here](https://www.uniprot.org/help/downloads).
+A protein database is required for finding sequences homologous to your genes of interest in order to build the protein multiple sequence alignments required by CAMEOX. However, if you already have MSAs for the genes to entangle or are testing the pipeline using our provided examples, you can skip this download.
+
+The GENTANGLE container provides an app (the first step of the pipeline) to create MSAs from scratch using an updated local protein database version (a UniProt's UniRef database recommended), which enables local generation of alignments. While we support and recommend this approach, the user is free to generate MSAs using any other procedure and then skip that step of the pipeline. If you are entangling your own genes and don't have pre-built alignments for them, you'll need to download a protein database, so please proceed to the next subsection.
+
+### Getting the protein database
+
+You will need a protein database in fasta format. We recommend that you download [Uniprot's UniRef100 or UniRef90 databases](https://www.uniprot.org/help/uniref) and place it/them at the `/path/datangle/dbs` directory. They are large databases so you will need some free space for them as indicated in the requirements: `uniref90.fasta` for example is 86 GB as of April 2024. The databases can be download from [here](https://www.uniprot.org/help/downloads).
 
 For cases where the target genes are expected to have fewer orthologs we suggest using UniRef100 and for more commonly sequenced genes UniRef90. If there is doubt we suggest starting with the UniRef100, understanding that there may be some sequence redundancy in the retrieved sequences. The sequence redundancy can be managed using the included `ppmsa` app of the GENTANGLE container for curating the multiple sequence alignments with the `--seqid_filter` option to further remove redundant sequences (see more details in [[the step 2 of the pipeline|Running-the-pipeline#per-individual-gene-to-be-entangled]]).
+
+You may use different protein databases in fasta format. Despite the size, we recommend using UniProt's UniRef for its good coverage of a variety of proteins, but some users may prefer to use local metagenomic databases, which are even larger than the recommended ones, but may potentially provide a larger training set.
 
 ## Custom input gene sequences 
 
