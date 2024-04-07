@@ -29,26 +29,61 @@ GENTANGLE's Singularity container comes in two flavors, the standard (CPU-only) 
 
 While we don't support these configurations, the software can be run on Mac and Windows platforms, concretely, by using a Linux virtual machine (VM) able to run the Singularity container. The CUDA-compatible GPU card is recommended for accelerating the step of training some of the models when entangling new protein pairs, but it is not mandatory. The size of the storage required may be drastically reduced if the user skips the step of GENTANGLE that generates MSAs for the entanglement pair and provides their own alignment. 
 
-## Installation
-
-### Preferred procedure
+## Installation (recommended procedure)
 
 The preferred GENTANGLE installation and use is via the GENTANGLE Singularity container.
 
-#### Requisites
+### Prerequisite: Singularity software
+The GENTANGLE Singularity container encapsulates all the many required dependencies. Of course, you still need [Singularity](https://sylabs.io/singularity/) software to be able to run the container in your machine.  For running the GENTANGLE Singularity container, we recommend a recent Singularity version, at least 3.11.1. 
 
-Singularity v3.11.1 or higher is required for running the GENTANGLE Singularity container. If Singularity is not already installed in your system, you can follow the [Singularity installation guide](https://docs.sylabs.io/guides/latest/admin-guide/installation.html).
+Singularity is usually installed on HPC systems, but an administrator may install it from [source](https://docs.sylabs.io/guides/latest/admin-guide/admin_quickstart.html#installation-from-source) or from [RPM/DEB packages](https://docs.sylabs.io/guides/latest/admin-guide/admin_quickstart.html#installation-from-rpm-deb-packages). Additional methods are detailed in the [installation section of the Admin Guide](https://docs.sylabs.io/guides/latest/admin-guide/installation.html) and quick installation in the [quick installation steps of the User Guide](https://docs.sylabs.io/guides/3.11/user-guide/quick_start.html#quick-installation-steps).
 
-#### Steps
-The suggested installation procedure for GENTANGLE requires following the next two independent steps:
-* Cloning the [DATANGLE repository](https://github.com/BiosecSFA/datangle.git) to create a compatible directory structure pre-populated with input/output data examples:
+### GENTANGLE Singularity image download
+
+You can download the image in two different versions:
+* Default/CPU-only (~1.5GB), from either:
+    * Sylabs public Singularity Cloud Library at [https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif] (https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif). The container should be accessible with the following command: 
+      ```
+      singularity pull gentangle.sif library://khyox/gentangle/gentangle.sif
+      ```
+    * LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif) using your preferred software supporting anonymous ftp download.
+* GPU-enabled (~15GB), from LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif) using your preferred software supporting anonymous ftp download.
+
+The GPU-enabled version has been built with explicit support for Nvidia/CUDA GPU platforms. While the training of MRF models can be done with just CPUs, it can be substantially accelerated when using a GPU. Please see below details about how to accomplish this in the **mrftrain** step of [[End-to-end example|Running-the-pipeline#End-to-end-example-for-an-entanglement]].
+
+### GENTANGLE Singularity image inspection (optional)
+
+You may inspect the metadata of the container with the next command:
 ```
-git clone https://github.com/BiosecSFA/datangle.git
+singularity inspect gentangle.sif
 ```
-For further details about DATANGLE, please visit the [[DATANGLE|DATANGLE]] wiki page.
-* You can download the GENTANGLE Singularity image from [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif) (anonymous ftp download supported). 
+Container version should be 1.0.0 or higher and build date April 2024 or later.
 
-### Alternative procedure
+### GENTANGLE Singularity image verification (optional)
+
+You may verify the PGP signature of the container with the next command:
+```
+singularity verify gentangle.sif
+```
+
+You should see something like the next output:
+```
+INFO:    Verifying image with PGP key material
+[REMOTE]  Signing entity: Jose Manuel Marti (martimartine1@llnl.gov) <jse.mnl@gmail.com>
+[REMOTE]  Fingerprint: 33E31B147E97CF7451D93A3C586F7D642537E104
+Objects verified:
+ID  |GROUP   |LINK    |TYPE
+------------------------------------------------
+1   |1       |NONE    |Def.FILE
+2   |1       |NONE    |JSON.Generic
+3   |1       |NONE    |JSON.Generic
+4   |1       |NONE    |FS
+INFO:    Verified signature(s) from image 'gentangle.sif'
+``` 
+
+If the verification fails, check your network and try again. If it keeps failing and your network is OK, try to download again the container. If the verification keeps failing or fails because mismatching signature, please don't continue and contact the authors.
+
+## Installation (alternative procedure)
 
 An unsupported alternative for GENTANGLE installation is cloning the repository and manually installing all the (many) dependencies. The GENTANGLE git repository includes several submodules, so please use the `--recursive` argument when cloning the repository:
 ```
@@ -57,9 +92,9 @@ git clone --recursive https://github.com/BiosecSFA/gentangle.git
 
 ## Next steps
 
-0. Preparing the required [[input|input]] of the pipeline. In addition, we also recommend that you check the documentation of [[DATANGLE|DATANGLE]] regarding prepared directory structure and pre-populated example data for GENTANGLE.
-1. Running the different steps of the pipeline via the [[GENTANGLE Singularity container|Singularity]].
-2. Understanding the [[output|output]] of the pipeline.
+0. Preparing the required [input](https://github.com/BiosecSFA/gentangle/wiki/input) of the pipeline. In addition, we also recommend that you check the documentation of [DATANGLE](https://github.com/BiosecSFA/gentangle/wiki/datangle) regarding prepared directory structure and pre-populated example data for GENTANGLE.
+1. [Running the different steps of the pipeline via the GENTANGLE Singularity container](https://github.com/BiosecSFA/gentangle/wiki/Running-the-pipeline).
+2. Understanding the [output](https://github.com/BiosecSFA/gentangle/wiki/output) of the pipeline.
 
 
 
