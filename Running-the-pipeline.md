@@ -1,58 +1,6 @@
-# Running the pipeline via the Singularity container
-
-## Overview
+# Running the pipeline via the apps of the Singularity container
 
 Singularity is a software used to bring containers and reproducibility to scientific computing and the high performance computing (HPC) world. Another common software used for containerization is Docker. We created a container image with all software tools used in this pipeline pre-installed. The software tools can be run either as apps using the commands in this tutorial, or interactively from a container created from the singularity image.  
-
-## Requirements
-
-### Singularity software
-The GENTANGLE Singularity container encapsulates all the many required dependencies. Of course, you still need [Singularity](https://sylabs.io/singularity/) software to be able to run the container in your machine. Singularity is usually installed on HPC systems, but an administrator may install it from [source](https://docs.sylabs.io/guides/latest/admin-guide/admin_quickstart.html#installation-from-source) or from [RPM/DEB packages](https://docs.sylabs.io/guides/latest/admin-guide/admin_quickstart.html#installation-from-rpm-deb-packages). Additional methods are detailed in the [installation section of the Admin Guide](https://docs.sylabs.io/guides/latest/admin-guide/installation.html) and quick installation in the [quick installation steps of the User Guide](https://docs.sylabs.io/guides/3.11/user-guide/quick_start.html#quick-installation-steps). For running the GENTANGLE Singularity container, we recommend a recent Singularity version, at least 3.11. 
-
-### Singularity image download
-
-You can download the image in two different versions:
-* Default/CPU-only (~1.5GB), from either:
-    * Sylabs public Singularity Cloud Library at [https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif] (https://cloud.sylabs.io/library/khyox/gentangle/gentangle.sif). The container should be accessible with the following command: 
-      ```
-      singularity pull gentangle.sif library://khyox/gentangle/gentangle.sif
-      ```
-    * LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle.sif) using your preferred software supporting anonymous ftp download.
-* GPU-enabled (~15GB), from LLNL ftp server at [ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif](ftp://gdo-bioinformatics.ucllnl.org/gentangle/gentangle_gpu.sif) using your preferred software supporting anonymous ftp download.
-
-The GPU-enabled version has been built with explicit support for Nvidia/CUDA GPU platforms. While the training of MRF models can be done with just CPUs, it can be substantially accelerated when using a GPU. Please see below details about how to accomplish this in the **mrftrain** step of [[End-to-end example|Running-the-pipeline#End-to-end-example-for-an-entanglement]].
-
-### Singularity image inspection (optional)
-
-You may inspect the metadata of the container with the next command:
-```
-singularity inspect gentangle.sif
-```
-Container version should be 1.0.0 or higher and build date April 2024 or later.
-
-### Singularity image verification (optional)
-
-You may verify the PGP signature of the container with the next command:
-```
-singularity verify gentangle.sif
-```
-
-You should see something like the next output:
-```
-INFO:    Verifying image with PGP key material
-[REMOTE]  Signing entity: Jose Manuel Marti (martimartine1@llnl.gov) <jse.mnl@gmail.com>
-[REMOTE]  Fingerprint: 33E31B147E97CF7451D93A3C586F7D642537E104
-Objects verified:
-ID  |GROUP   |LINK    |TYPE
-------------------------------------------------
-1   |1       |NONE    |Def.FILE
-2   |1       |NONE    |JSON.Generic
-3   |1       |NONE    |JSON.Generic
-4   |1       |NONE    |FS
-INFO:    Verified signature(s) from image 'gentangle.sif'
-``` 
-
-If the verification fails, check your network and try again. If it keeps failing and your network is OK, try to download again the container. If the verification keeps failing or fails because mismatching signature, please don't continue and contact the authors.
 
 ## Working with the different apps
 
