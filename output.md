@@ -60,6 +60,8 @@ The choice of four decimal places for ERP values strikes a balance between preci
 * **Description:** GENTANGLE generates interactive HTML files that allow users to visually explore the distribution of solutions and the impact of different sampling strategies for the entanglement of `{geneLabel1}` and `{geneLabel2}`. Double-clicking on each sampling strategy within the interactive plot reveals the selected candidate solutions; per each ERP, the options are: `pareto_ERP`, `multy_ERP`, `overden_ERP`, and `random_ERP`.
 * **Example**: [Example of Interactive Output](https://biosecsfa.github.io/gentangle/iplot_aroB_pf5_uref100_infA_pf5_uref100_sampled_vars_paper.html). Try selecting the Pareto option for the two different ERP values to see how the model clearly favors one entanglement position over the other.
 
+Note in the example interactive visualization, the term **ratio** refers to the fraction of matching nucleotides between the design protein and the wild type protein
+
 ## Additional Data Files
 
 Beyond the CSV and HTML files, GENTANGLE produces additional data files containing scores, parameters, and statistics. These files offer deeper insights into the solution space and can be used for further analysis, visualization, or downstream applications such as machine learning or custom filtering. They can be analyzed using the provided example [Jupyter notebook](https://github.com/BiosecSFA/gentangle/blob/main/notebooks/Gentangle_downstream.ipynb):
