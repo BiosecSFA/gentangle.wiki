@@ -1,7 +1,7 @@
 # Required data for running GENTANGLE
 
 The prerequisites for running the GENTANGLE pipeline from scratch for a gene pair are:
-1. DATANGLE (recommended)
+1. DATANGLE (recommended!)
 2. A protein database for homologous search (unless the user provides their own alignments).
 3. Custom input gene sequences (both amino acids and nucleotides sequences in fasta format)
 4. Parameters for the entanglement (can be easily adapted from the example on DATANGLE)
@@ -28,21 +28,28 @@ The GENTANGLE container provides an app (the first step of the pipeline) to crea
 
 You will need a protein database in fasta format. We recommend that you download [Uniprot's UniRef100 or UniRef90 databases](https://www.uniprot.org/help/uniref) and place it/them at the `/path/datangle/dbs` directory. They are large databases so you will need some free space for them as indicated in the requirements: `uniref90.fasta` for example is 86 GB as of April 2024. The databases can be download from [here](https://www.uniprot.org/help/downloads).
 
-For cases where the target genes are expected to have fewer orthologs we suggest using UniRef100 and for more commonly sequenced genes UniRef90. If there is doubt we suggest starting with the UniRef100, understanding that there may be some sequence redundancy in the retrieved sequences. The sequence redundancy can be managed using the included `ppmsa` app of the GENTANGLE container for curating the multiple sequence alignments with the `--seqid_filter` option to further remove redundant sequences (see more details in [[the step 2 of the pipeline|Running-the-pipeline#per-individual-gene-to-be-entangled]]).
+We suggest using UniRef90 for genes that are frequently sequenced and have many orthologs. If the resulting alignments have a limited number of orthologs, and especially if they have less orthologs than the length of the reference sequence in amino acids, we recommend using UniRef100 instead. If there is doubt we suggest starting with the UniRef100, understanding that there may be some sequence redundancy in the retrieved sequences. The sequence redundancy can be managed using the included `ppmsa` app of the GENTANGLE container for curating the multiple sequence alignments with the `--seqid_filter` option to further remove redundant sequences (see more details in [[the step 2 of the pipeline|Running-the-pipeline#per-individual-gene-to-be-entangled]]).
 
 You may use different protein databases in fasta format. Despite the size, we recommend using UniProt's UniRef for its good coverage of a variety of proteins, but some users may prefer to use local metagenomic databases, which are even larger than the recommended ones, but may potentially provide a larger training set.
 
 ## Custom input gene sequences 
 
-In order to specify the two gene you'd like to entangle using CAMEOX, you need to create the fasta files containing their protein sequences. In our example, `gene1` is named `infA_pf5_uref100`. 
+0. **Gene name**: Once you assign a label (geneLabel1) to your reference protein, you must consistently keep that naming throughout the pipeline, so it should be carefully selected in this "step 0". As an example, we use the structure `gene_organism_database` in our examples, where geneLabel1 is named `infA_pf5_uref100`. 
 
-```
-mkdir /path/datatangle/msas/gene1/
-mv gene1.refseq.fa /path/datatangle/msas/gene1/
-```
+1. **Fasta sequences**: In order to specify the two gene you'd like to entangle using CAMEOX, you need to create fasta files containing their sequences in both amino acids for the proteins and nucleotides for the coding region sequences (CDS). `geneLabel1.refseq.fa` is a standard fasta file containing the protein sequence of geneLabel1, with header `>geneLabel1`, and `geneLabel1.cds.fa` is a standard fasta file containing the nucleotide CDS of geneLabel1:
+    1. Copy the protein sequence to a new subdirectory within the `msas` data directory under `/path/datangle/` (needed for all the upstream GENTANGLE pipeline):
+        ```
+        mkdir /path/datangle/msas/geneLabel1/
+        cp geneLabel1.refseq.fa /path/datangle/msas/geneLabel1/
+        ```
+    2. Add the protein sequence to the `proteins.fasta` file in the root of the data directory (needed for CAMEOX step in GENTANGLE):
+        ```
+        cat geneLabel1.refseq.fa >> /path/datangle/proteins.fasta
+        ```
+    3. Add the CDS to the `cds.fasta` file in the root of the data directory (needed for CAMEOX step in GENTANGLE):
+        ```
+        cat geneLabel1.cds.fa >> /path/datangle/cds.fasta
+        ```
+2. **Repeat for the other gene of the pair**: You will specify the second gene with the exact same procedure of steps `0` and `1` above. Again, you can replace geneLabel2 with any unique name of your gene, but the label need to be consistent in the path, filename, and fasta headers. 
 
-`gene1.refseq.fa` is a standard fasta file containing the protein sequence of gene1, with header `>gene1`
-
-You will specify the second gene with the same procedure. You can replace gene1 with any unique name of your gene, but they need to be consistent in the path, filename and fasta header. 
-
-Once the custom input genes are setup you can then follow steps outlined the [end-to-end](https://github.com/BiosecSFA/gentangle/wiki/Running-the-pipeline#per-individual-gene-to-be-entangled) example to build the multiple sequence alignment, which are steps 1 and 2; build the protein fitness models, which are steps 3 and 4; and then organize the various files (such as the jld) files in step 5.  Once steps 1-5 are complete, the entanglement search is run as step 6 and evaluation of output is done in steps 7 and 8.
+3. **Proceed with GENTANGLE pipeline**: Once the custom input genes are setup you can then follow steps outlined the [end-to-end example](https://github.com/BiosecSFA/gentangle/wiki/Running-the-pipeline#per-individual-gene-to-be-entangled) to build the multiple sequence alignment, which are steps 1 and 2 of the GENTANGLE pipeline; train the protein fitness models, which are steps 3 and 4 of GENTANGLE; and then summarize all the required files in step 5. Once steps 1-5 are complete, the entanglement search is run as step 6 of GENTANGLE (CAMEOX) and evaluation and analysis of its output is done in steps 7 and 8 of the pipeline.
