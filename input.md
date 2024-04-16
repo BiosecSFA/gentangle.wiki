@@ -9,12 +9,12 @@ The prerequisites for running the GENTANGLE pipeline from scratch for a gene pai
 ## DATANGLE
 
 While this is not technically a requirement, we strongly recommend to clone the DATANGLE repo as it provides:
-1. A fully compatible data directory structure with GENTANGLE,
-2. Example files with GENTANGLE inputs, which are very useful as templates for different gene pairs or parameters,
-3. Example files with GENTANGLE output that are useful to learn in advance about the typical results.
-3. All the intermediate files to be able to independently test any step of the GENTANGLE pipeline with the Singularity container and using the example entanglement of infA and aroB (these two genes are entangled in [the original CAMEOS paper](https://www.science.org/doi/full/10.1126/science.aav5477)).
+1. A fully compatible data directory structure with [GENTANGLE](https://github.com/BiosecSFA/gentangle/wiki),
+2. Example files with [GENTANGLE inputs](https://github.com/BiosecSFA/gentangle/wiki/input), which are very useful as templates for different gene pairs or parameters,
+3. Example files with [GENTANGLE output](https://github.com/BiosecSFA/gentangle/wiki/output) that are useful to learn in advance about the typical results.
+3. All the intermediate files to be able to independently test [any step of the GENTANGLE pipeline](https://github.com/BiosecSFA/gentangle/wiki/Running-the-pipeline) with the Singularity container by using the example entanglement of infA and aroB (these two genes are entangled in [the original CAMEOS paper](https://www.science.org/doi/full/10.1126/science.aav5477)).
 
-Please see details on the [[DATANGLE|DATANGLE]] wiki page.
+Please see details and documentation on the [DATANGLE wiki page](https://github.com/BiosecSFA/gentangle/wiki/DATANGLE).
 
 ## Protein database 
 
