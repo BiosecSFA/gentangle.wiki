@@ -13,14 +13,14 @@ The DATANGLE repo provides the necessary files and directory structure to run th
 
 __NOTE__: If you are not entangling your own genes of interest and are testing the CAMEOX pipeline with the two genes the original CAMEOS paper presented (infA and aroB), you can use pre-built MSA and trained HMM/MRF models suited for CAMEOX, all available in the DATANGLE repository. You will not need to download the protein database or specify custom input gene sequences. You can generate entanglement proposals using the DATANGLE pre-build and pre-computed CAMEOX required files for this example. (see Getting DATANGLE example files)
 
-## Getting git LFS DATANGLE example files
+## Getting DATANGLE example files on git LFS 
 
 A couple of data files are larger than the size that the standard git repositories are usually able to manage and an extension to git called git-lfs is required. This extension is automatically installed with git in recent versions of git. Depending on the version of git and the git-lfs extension that you have in your system, you may need to run additional commands to download the pre-computed example files for infA and aroB. This step is not required if you are entangling your own genes of interest and have downloaded the protein database and specified custom input gene sequences. 
 
-### Checking that you have the git extension manager available
-Try `git lfs version`. If you get an error, then you will need to install git-lfs using the instructions on [the git lfs installation page](https://github.com/git-lfs/git-lfs?tab=readme-ov-file#installing) or, even better, upgrade your git software to the latest version, that you can download from [the official git website](https://git-scm.com/downloads).
+### Checking that you have the git LFS extension available
+Try `git lfs version`. If you get an error, then you will need to install git-lfs using the instructions on [the git lfs installation page](https://github.com/git-lfs/git-lfs?tab=readme-ov-file#installing). Before that, you may want to upgrade your git software to the latest version, that you can download from [the official git website](https://git-scm.com/downloads).
 
-### Install the lfs extension
+### Install the LFS extension if not already installed
 Just run the next git command:
 ```
 git lfs install
