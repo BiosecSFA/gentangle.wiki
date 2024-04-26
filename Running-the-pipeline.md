@@ -65,7 +65,7 @@ It is essential to connect the local directory with input data (and outputs late
 
 __The eight steps detailed below correspond to eight different container apps__ (entry points to the container using the Scientific Filesystem standard), with names highlighted in bold. These steps match the enumerated in the paper's Figure 1A (top subfigure). We provide examples for each one of the steps using data in DATANGLE for a infA⥂aroB entanglement, but the user can easily use the examples as a template for their own gene pair.
 
-0. **Preparatory step**: A "step 0" is needed to provide some required input data for the pipeline (please see [[input wiki page|input]] for further details):
+0. **Preparatory step**: A "step 0" is needed to provide some required input data for the pipeline (please see [input wiki page](https://github.com/BiosecSFA/gentangle/wiki/input) for further details):
     * Some files required by CAMEOX (this is already provided with DATANGLE): parameters for the runs and the sequences of the proteins in fasta format for both amino acids and nucleotides.
     * In the user plans to generate their own alignments from scratch (step 1 of the pipeline), a protein DB in fasta format is required for the search of homologs using HMM models in order to build the MSAs. This can even be a potentially huge DB such as one from metagenomic analysis, but we recommend at least a version of UniProt UniRef DBs. The DB should be placed on `/path/datangle/dbs`; for instance, the path to the UniRef100 DB fasta file would be `/path/datangle/dbs/uniref100.fasta`. We don't provide these DBs as they are large files that are updated often —we recommend to use a current version.
 
@@ -171,7 +171,7 @@ NOTE: The next step assumes that you have run the previous steps for the two gen
 
 8. **analysis**: A comprehensive analysis of the CAMEOX run(s) for a given entanglement, including interactive visualization of the proposed and selected sequences, can be automatically generated using the example Jupyter notebook:  
     ```
-    singularity run --cleanenv --app analysis --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 infA_pf5_uref100
+    singularity run --app analysis --mount type=bind,source=/path/datangle,dst=/scif/data/cameox gentangle.sif aroB_pf5_uref100 infA_pf5_uref100
     ```
 
     Final results of this step will be placed in `/path/datangle/output/aroB_pf5_uref100_infA_pf5_uref100_p1`:
@@ -180,7 +180,9 @@ NOTE: The next step assumes that you have run the previous steps for the two gen
             * Text tables in `*.csv` files with data and metadata,
             * Pandas dataframes serialized and compressed in Binary tables compressed in `*.pkl.bz2` files.
 
-    __NOTE:__ This step will launch the previous app (`outparser`) as needed for all the CAMEOX runs belonging to a gene pair and frame. Depending on the number of runs and the variants per run, this may be time consuming. After that pre-processing step, it will process the resulting dataset containing results from all those runs. This dataset which may potentially range from hundreds to millions of entangled variants, with total processing time ranging from seconds to hours.
+    __NOTE:__ This step will launch the previous app (`outparser`) as needed for all the CAMEOX runs belonging to a gene pair and frame. Depending on the number of runs and the variants per run, this may be time consuming. After that pre-processing step, it will process the resulting dataset containing results from all those runs. This dataset which may potentially range from hundreds to millions of entangled variants, with total processing time ranging from seconds to hours. 
+
+    If you get a dependency or version error, you may want to retry with the `--clearenv` flag after `singularity run` as in previous steps, though this can disable any interactive visualization because the `DISPLAY` environment variable will be cleared too. 
 
     More information on output data is given in the [output](https://github.com/BiosecSFA/gentangle/wiki/output) section and in particular descriptions of the different criteria used to ranked solutions for experimental testing. 
 
