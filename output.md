@@ -33,12 +33,12 @@ These are the concepts related to this phenomenon:
 
   * Per CAMEOX run:
 
-     * **Multiplicity**, for a final variant, it is number of initial different seeds that converged to this same sequence in a CAMEOX run.
-     * **Redundancy rate** is the fraction of redundant variants in a CAMEOX run. There are many different variables that affect this ratio, ranging from the HMM and MRF model used for the entanglement pair to parameters of the CAMEOX run such as number of seeds and type of weighting strategy.
+     * **Multiplicity**, for a final variant, is the number of initial different seeds that converged to the same sequence of that variant in a CAMEOX run.
+     * **Redundancy rate** is the fraction of redundant variants in a CAMEOX run. There are many different variables that affect this ratio. ranging from the HMM and MRF model used for the entanglement pair to parameters of the CAMEOX run such as number of seeds and type of weighting strategy.
 
   * Per series of CAMEOX runs considered in an analysis:
 
-    * **Max_multi** is the maximum of the multiplicity of a variant over all the CAMEOX runs considered in the analysis,   
+    * **Max_multi** is the maximum of the multiplicity of a variant over all the CAMEOX runs considered in the analysis.
     * **Abundance** is the sum of the multiplicity of a variant over all the CAMEOX runs (datasets) considered where it appears twice or more times.
     * **Spread** is the fraction of CAMEOX runs where the variant appears twice or more times. 
 
@@ -96,7 +96,7 @@ GENTANGLE generates different interactive HTML files with filename `iplot*.html`
     * `~ratio` is the similarity ratio of the variants regarding the WT/reference sequence as described above,
     * `Density` is a density plot of variants in the APLL space. 
 
-  * Color scale:
+  * Color scales:
     * `None`: provides different color by plot series (CAMEOX runs)
     * `By ~ratio avg`: the color will depend on the average of the similarity ratios for each protein of the pair.
     * `By ERP`: the color scale refers to the ERP as described above. Blueshift refer to an ERP towards the beginning of the larger protein, while redshift indicates an ERP towards the end of the larger protein. This may be a very informative plot.
