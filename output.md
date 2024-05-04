@@ -127,7 +127,7 @@ Beyond the CSV and HTML files, GENTANGLE produces additional data files containi
     * **Description:** These compressed files contain Pandas DataFrames storing detailed information about the generated solutions for the entanglement of `{geneLabel1}` and `{geneLabel2}`, including scores, sequences, and other relevant data. 
 * **Metadata:**
     * **File format:** `CAMEOX_{geneLabel1}_{geneLabel2}_metadata.csv`
-    * **Description:** This file provides metadata associated with the CAMEOX run for the entanglement of `{geneLabel1}` and `{geneLabel2}`, such as parameters used and runtime statistics.
+    * **Description:** This file provides metadata associated with the different CAMEOX runs for the entanglement of `{geneLabel1}` and `{geneLabel2}`, such as parameters used and runtime statistics.
 
 ## Choosing a Sampling Strategy
 
