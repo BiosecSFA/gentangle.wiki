@@ -63,7 +63,11 @@ It is essential to connect the local directory with input data (and outputs late
 
 ## End-to-end example for an entanglement
 
-__The eight steps detailed below correspond to eight different container apps__ (entry points to the container using the Scientific Filesystem standard), with names highlighted in bold. These steps match the enumerated in the paper's Figure 1A (top subfigure). We provide examples for each one of the steps using data in DATANGLE for a infA⥂aroB entanglement, but the user can easily use the examples as a template for their own gene pair.
+__The eight steps detailed below correspond to eight different container apps__ (entry points to the container using the Scientific Filesystem standard), with names highlighted in bold. These steps match the enumerated in the paper's Figure 1A (top subfigure), shown here:
+
+<img src="https://github.com/BiosecSFA/gentangle/blob/main/docs/aux/GENTANGLE_Fig1_A.png" alt="GENTANGLE Singularity container apps used in the pipeline" width="600"/>
+
+We provide examples for each one of the steps using data in DATANGLE for a infA⥂aroB entanglement, but the user can easily use the examples as a template for their own gene pair.
 
 0. **Preparatory step**: A "step 0" is needed to provide some required input data for the pipeline (please see [input wiki page](https://github.com/BiosecSFA/gentangle/wiki/input) for further details):
     * Some files required by CAMEOX (this is already provided with DATANGLE): parameters for the runs and the sequences of the proteins in fasta format for both amino acids and nucleotides.
