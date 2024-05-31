@@ -1,4 +1,4 @@
-# In the cloud
+# Running GENTANGLE in the cloud
 
 ## Rationale
 
