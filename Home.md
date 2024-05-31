@@ -27,7 +27,8 @@ GENTANGLE's Singularity container comes in two flavors, the standard (CPU-only) 
 
 ### Alternative configurations
 
-While we don't support these configurations, the software can be run on Mac and Windows platforms, concretely, by using a Linux virtual machine (VM) able to run the Singularity container. The CUDA-compatible GPU card is recommended for accelerating the step of training some of the models when entangling new protein pairs, but it is not mandatory. The size of the storage required may be drastically reduced if the user skips the step of GENTANGLE that generates MSAs for the entanglement pair and provides their own alignment. 
+* We do NOT recommend or support running GENTANGLE outside of a GNU/Linux platform —if you don't have a GNU/Linux box available, you can try to run into a GNU/Linux instance on a cloud computing platform, please see [in the cloud](https://github.com/BiosecSFA/gentangle/wiki/In-the-cloud) for further details. In particular, running GENTANGLE Singularity container on MacOS or Windows platforms by using a Linux virtual machine (VM) is NOT recommended and NOT supported. 
+* The CUDA-compatible GPU card is recommended for accelerating the step of training some of the models when entangling new protein pairs, but it is not mandatory. The size of the storage required may be drastically reduced if the user skips the step of GENTANGLE that generates MSAs for the entanglement pair and provides their own alignment. 
 
 ## Installation (recommended procedure)
 
