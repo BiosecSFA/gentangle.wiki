@@ -23,7 +23,7 @@ We show a console screenshot of an example configuration with Google Cloud after
 
 ### Format new 500GB storage device
 
-We have named the devide `gendisk2`. The steps are the following:
+We have named the device as `gendisk2`. The steps are the following:
 ```
 sudo mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/disk/by-id/google-gendisk2
 sudo mkdir /mnt/disks
